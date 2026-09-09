@@ -7,6 +7,7 @@ import {
   getPageContent,
   getProjects,
   getPublications,
+  getSettings,
   pageMetadata,
 } from "@/lib/content";
 import { yearRange } from "@/lib/constants";
@@ -14,8 +15,9 @@ import { yearRange } from "@/lib/constants";
 export const generateMetadata = () => pageMetadata("home");
 
 export default async function HomePage() {
-  const [t, areas, projects, publications, media] = await Promise.all([
+  const [t, settings, areas, projects, publications, media] = await Promise.all([
     getPageContent("home"),
+    getSettings(),
     getExpertiseAreas(),
     getProjects(),
     getPublications(),
@@ -46,7 +48,13 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <Placeholder label="Portrait" aspect="aspect-[3/4]" className="self-start" />
+          <Placeholder
+            src={settings.portraitPath}
+            alt={settings.portraitAlt}
+            label="Portrait"
+            aspect="aspect-[3/4]"
+            className="self-start"
+          />
         </div>
       </section>
 

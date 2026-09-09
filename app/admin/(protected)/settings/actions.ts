@@ -18,13 +18,21 @@ export async function saveSettings(
 
   const existing = await prisma.siteSettings.findUnique({ where: { id: "settings" } });
 
-  const upload = await resolveUpload(
+  const cv = await resolveUpload(
     formData.get("cv") as File | null,
     existing?.cvPath ?? null,
     formData.get("cvRemove") === "on",
     "document",
   );
-  if ("error" in upload) return { error: upload.error };
+  if ("error" in cv) return { error: cv.error };
+
+  const portrait = await resolveUpload(
+    formData.get("portrait") as File | null,
+    existing?.portraitPath ?? null,
+    formData.get("portraitRemove") === "on",
+    "image",
+  );
+  if ("error" in portrait) return { error: portrait.error };
 
   const data = {
     displayName: str(formData, "displayName"),
@@ -35,7 +43,9 @@ export async function saveSettings(
     linkedInUrl: opt(formData, "linkedInUrl"),
     workingLanguages: str(formData, "workingLanguages"),
     footerText: str(formData, "footerText"),
-    cvPath: upload.value,
+    cvPath: cv.value,
+    portraitPath: portrait.value,
+    portraitAlt: opt(formData, "portraitAlt"),
   };
 
   await prisma.siteSettings.upsert({

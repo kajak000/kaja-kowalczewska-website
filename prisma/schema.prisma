@@ -239,6 +239,9 @@ model SiteSettings {
   linkedInUrl      String?
   /// Comma separated, in display order.
   workingLanguages String  @default("English, Polish, French")
+  /// Shown on the homepage and beside the About text.
+  portraitPath     String?
+  portraitAlt      String?
   cvPath           String?
   footerText       String  @default("")
 

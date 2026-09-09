@@ -40,7 +40,12 @@ export default async function AboutPage() {
         </div>
 
         <aside className="space-y-8">
-          <Placeholder label="Portrait" aspect="aspect-[3/4]" />
+          <Placeholder
+            src={settings.portraitPath}
+            alt={settings.portraitAlt}
+            label="Portrait"
+            aspect="aspect-[3/4]"
+          />
           {settings.cvPath ? (
             <a href={settings.cvPath} className="btn btn-primary w-full" download>
               Download CV

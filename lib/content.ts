@@ -27,6 +27,8 @@ export const getSettings = cache(async () => {
       researchGateUrl: null,
       linkedInUrl: null,
       workingLanguages: "",
+      portraitPath: null,
+      portraitAlt: null,
       cvPath: null,
       footerText: "",
       updatedAt: new Date(),

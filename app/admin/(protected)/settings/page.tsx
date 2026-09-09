@@ -25,6 +25,8 @@ export default async function SettingsPage() {
             workingLanguages: "",
             footerText: "",
             cvPath: null,
+            portraitPath: null,
+            portraitAlt: null,
           }
         }
       />

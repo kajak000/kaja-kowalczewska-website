@@ -28,7 +28,8 @@ before seeding.
 
 | Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | Postgres connection string. Injected on Vercel by the Neon integration |
+| `DATABASE_URL` | Pooled Postgres connection, used to serve traffic. Injected on Vercel by the Neon integration |
+| `DATABASE_URL_UNPOOLED` | Direct Postgres connection, used only for migrations. Also injected by Neon |
 | `AUTH_SECRET` | Signs the admin session cookie, 32 characters minimum |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob. Injected on Vercel. Unset locally, so uploads fall back to `public/uploads` |
 
@@ -70,8 +71,10 @@ Hosting is the Vercel Hobby plan, the database is Neon and file storage is
 Vercel Blob, all installed from the Vercel dashboard.
 
 1. Push this repository to GitHub and import it as a new Vercel project.
-2. In the project's Storage tab, add **Neon** from the marketplace. It sets
-   `DATABASE_URL` for you.
+2. In the project's Storage tab, add **Neon** from the marketplace, with the
+   custom prefix `DATABASE`. It sets `DATABASE_URL` and
+   `DATABASE_URL_UNPOOLED` for you, which is why the schema can point
+   migrations at the direct connection.
 3. In the same tab, add **Blob**. It sets `BLOB_READ_WRITE_TOKEN` for you.
 4. Add `AUTH_SECRET` as an environment variable. Generate one with
    `openssl rand -base64 32`.

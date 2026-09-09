@@ -15,7 +15,11 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  // Pooled connection, used to serve traffic.
+  url       = env("DATABASE_URL")
+  // Direct connection, used for migrations. Schema changes over a pooled
+  // connection are unreliable, and Neon provides both.
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 /// Failed sign-in attempts, keyed by the username that was tried. Held in the

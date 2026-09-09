@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
 export function Field({
@@ -170,6 +171,8 @@ export function ErrorText({ message }: { message?: string }) {
   );
 }
 
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+
 /// File input that also offers a way to clear an already uploaded file.
 export function Upload({
   name,
@@ -184,6 +187,8 @@ export function Upload({
   label: string;
   hint?: string;
 }) {
+  const [tooLarge, setTooLarge] = useState<string | null>(null);
+
   return (
     <Field label={label} hint={hint}>
       {current ? (
@@ -203,8 +208,23 @@ export function Upload({
         type="file"
         name={name}
         accept={accept}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          if (file && file.size > MAX_UPLOAD_BYTES) {
+            const mb = (file.size / 1024 / 1024).toFixed(1);
+            setTooLarge(
+              `That file is ${mb} MB. Save it under 4 MB and choose it again.`,
+            );
+            event.target.value = "";
+            return;
+          }
+          setTooLarge(null);
+        }}
         className="w-full text-sm text-neutral-700 file:mr-3 file:border file:border-neutral-300 file:bg-white file:px-3 file:py-1.5 file:text-sm"
       />
+      {tooLarge ? (
+        <p className="mt-2 text-sm text-red-700">{tooLarge}</p>
+      ) : null}
     </Field>
   );
 }

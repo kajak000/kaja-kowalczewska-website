@@ -10,8 +10,8 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="band-dark mt-20">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-3">
+    <footer className="band-dark mt-14 md:mt-20">
+      <div className="container-page grid gap-8 py-10 md:grid-cols-3 md:gap-10 md:py-14">
         <div>
           <p
             className="text-xl"
@@ -30,12 +30,12 @@ export async function SiteFooter() {
           <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-on-dark-muted">
             Menu
           </p>
-          <ul className="mt-3 space-y-1.5 text-sm">
+          <ul className="mt-2 space-y-0.5 text-sm">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-on-dark/90 transition-colors hover:text-on-dark"
+                  className="inline-block py-1 text-on-dark/90 transition-colors hover:text-on-dark"
                 >
                   {item.label}
                 </Link>

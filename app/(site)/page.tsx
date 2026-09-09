@@ -32,14 +32,14 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="border-b border-line bg-tint">
-        <div className="container-page grid gap-14 py-20 md:grid-cols-[1.4fr_1fr] md:py-28">
+        <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr] md:gap-14 md:py-28">
           <div>
             <p className="eyebrow">{t("hero.eyebrow")}</p>
             <h1 className="display mt-5 max-w-2xl text-4xl md:text-5xl lg:text-[3.5rem]">
               {t("hero.title")}
             </h1>
-            <Paragraphs text={t("hero.intro")} className="mt-8 text-[1.0625rem]" />
-            <div className="mt-10 flex flex-wrap gap-3">
+            <Paragraphs text={t("hero.intro")} className="mt-6 text-[1.0625rem] md:mt-8" />
+            <div className="mt-8 flex flex-wrap gap-3 md:mt-10">
               <Link href="/projects" className="btn btn-primary">
                 Projects
               </Link>
@@ -60,7 +60,7 @@ export default async function HomePage() {
 
       {/* Current work */}
       {featuredProjects.length > 0 ? (
-        <section className="container-page py-20">
+        <section className="container-page py-14 md:py-20">
           <SectionHeading
             eyebrow="Selected projects"
             title={t("currentWork.title", "Current work")}
@@ -70,7 +70,7 @@ export default async function HomePage() {
               </Link>
             }
           />
-          <ul className="mt-12 grid gap-10 md:grid-cols-3">
+          <ul className="mt-8 grid gap-10 md:mt-12 md:grid-cols-3">
             {featuredProjects.map((project) => (
               <li key={project.id}>
                 <Link href={`/projects/${project.slug}`} className="group block">
@@ -98,7 +98,7 @@ export default async function HomePage() {
 
       {/* Expertise */}
       <section className="border-y border-line">
-        <div className="container-page py-20">
+        <div className="container-page py-14 md:py-20">
           <SectionHeading
             eyebrow="Expertise"
             title={t("expertise.title", "Areas of expertise")}
@@ -108,7 +108,7 @@ export default async function HomePage() {
               </Link>
             }
           />
-          <ul className="mt-12 grid gap-10 md:grid-cols-3 md:divide-x md:divide-line">
+          <ul className="mt-8 grid gap-10 md:mt-12 md:grid-cols-3 md:divide-x md:divide-line">
             {areas.map((area, index) => (
               <li
                 key={area.id}
@@ -133,7 +133,7 @@ export default async function HomePage() {
             ))}
           </ul>
           {t("expertise.note") ? (
-            <p className="mt-10 max-w-2xl text-sm text-ink-muted">
+            <p className="mt-8 max-w-2xl text-sm text-ink-muted md:mt-10">
               {t("expertise.note")}
             </p>
           ) : null}
@@ -141,7 +141,7 @@ export default async function HomePage() {
       </section>
 
       {/* Publications */}
-      <section className="container-page py-20">
+      <section className="container-page py-14 md:py-20">
         <SectionHeading
           eyebrow="Publications"
           title={t("publications.title", "Recent publications")}
@@ -167,7 +167,7 @@ export default async function HomePage() {
       {/* Press strip, hidden until an outlet logo is marked featured. */}
       {logos.length > 0 ? (
         <section className="border-y border-line bg-tint">
-          <div className="container-page py-14">
+          <div className="container-page py-10 md:py-14">
             <p className="eyebrow">{t("media.title", "Featured in")}</p>
             <ul className="mt-8 grid grid-cols-2 gap-8 md:grid-cols-5">
               {logos.map((item) => (
@@ -187,8 +187,8 @@ export default async function HomePage() {
 
       {/* Closing call to action. A pale panel rather than a dark one, so it
           reads as part of the page instead of a second footer. */}
-      <section className="container-page pt-20">
-        <div className="flex flex-col gap-8 rounded-lg border border-line-teal bg-tint-teal px-8 py-12 md:flex-row md:items-center md:justify-between md:px-14 md:py-14">
+      <section className="container-page pt-14 md:pt-20">
+        <div className="flex flex-col gap-8 rounded-lg border border-line-teal bg-tint-teal px-6 py-10 md:flex-row md:items-center md:justify-between md:px-14 md:py-14">
           <div className="max-w-xl">
             <h2 className="heading text-3xl md:text-4xl">
               {t("contact.title", "Get in touch")}

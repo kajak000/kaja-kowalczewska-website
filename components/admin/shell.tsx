@@ -10,7 +10,7 @@ export function AdminHeading({
   action?: { href: string; label: string };
 }) {
   return (
-    <div className="mb-6 flex items-start justify-between gap-6 border-b border-neutral-200 pb-4">
+    <div className="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-neutral-200 pb-4">
       <div>
         <h1 className="text-lg font-medium">{title}</h1>
         {description ? (
@@ -30,7 +30,7 @@ export function AdminHeading({
 }
 
 export function Card({ children }: { children: React.ReactNode }) {
-  return <div className="border border-neutral-200 bg-white p-6">{children}</div>;
+  return <div className="border border-neutral-200 bg-white p-4 md:p-6">{children}</div>;
 }
 
 export function Badge({ children }: { children: React.ReactNode }) {

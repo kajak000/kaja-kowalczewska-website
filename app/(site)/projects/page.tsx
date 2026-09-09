@@ -32,14 +32,14 @@ export default async function ProjectsPage({
     <div className="container-page">
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
 
-      <div className="py-12">
+      <div className="py-8 md:py-12">
         <AreaFilter areas={areas} active={area} basePath="/projects" />
       </div>
 
       {projects.length === 0 ? (
         <p className="pb-24 text-sm text-ink-faint">No projects in this area yet.</p>
       ) : (
-        <ul className="grid gap-14 pb-12 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-10 pb-12 md:grid-cols-2 md:gap-14 lg:grid-cols-3">
           {projects.map((project) => (
             <li key={project.id} className="flex flex-col">
               <Link href={`/projects/${project.slug}`} className="group flex flex-col">

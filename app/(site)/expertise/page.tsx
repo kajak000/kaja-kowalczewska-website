@@ -36,15 +36,26 @@ export default async function ExpertisePage() {
           <section
             key={area.id}
             id={area.slug}
-            className="grid gap-12 border-b border-line py-18 md:grid-cols-[1fr_1.8fr]"
+            className="grid gap-8 border-b border-line py-12 md:grid-cols-[1fr_1.8fr] md:gap-12 md:py-18"
           >
-            <div>
+            {/* Three grid items rather than two columns of markup, so that a
+                stacked phone reads title, essay, then the related lists,
+                instead of burying the essay under two link lists. */}
+            <div className="md:col-start-1 md:row-start-1">
               <h2 className="heading text-3xl md:text-4xl">{area.title}</h2>
               <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-muted">
                 {area.lead}
               </p>
+            </div>
+
+            <Paragraphs
+              text={area.body}
+              className="md:col-start-2 md:row-start-1 md:row-span-2"
+            />
+
+            <div className="space-y-10 md:col-start-1 md:row-start-2">
               {related.length > 0 ? (
-                <div className="mt-10">
+                <div>
                   <p className="label-section">Related projects</p>
                   <ul className="mt-3 space-y-1.5">
                     {related.map((project) => (
@@ -62,7 +73,7 @@ export default async function ExpertisePage() {
               ) : null}
 
               {relatedPublications.length > 0 ? (
-                <div className="mt-10">
+                <div>
                   <p className="label-section">Selected publications</p>
                   <ul className="mt-3 space-y-3">
                     {relatedPublications.slice(0, 4).map((publication) => (
@@ -83,12 +94,11 @@ export default async function ExpertisePage() {
                 </div>
               ) : null}
             </div>
-            <Paragraphs text={area.body} />
           </section>
         );
       })}
 
-      <section className="py-20">
+      <section className="py-14 md:py-20">
         <h2 className="heading text-3xl">Explore the research behind these areas.</h2>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/projects" className="btn btn-primary">

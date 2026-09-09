@@ -8,7 +8,7 @@ export function SectionHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-line pb-5">
       <div>
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h2 className="heading mt-2.5 text-3xl md:text-4xl">{title}</h2>
@@ -28,11 +28,11 @@ export function PageHeader({
   intro?: string;
 }) {
   return (
-    <header className="border-b border-line pb-14 pt-16 md:pt-24">
+    <header className="border-b border-line pb-10 pt-10 md:pb-14 md:pt-24">
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h1 className="display mt-4 max-w-4xl text-4xl md:text-6xl">{title}</h1>
       {intro ? (
-        <div className="prose-body mt-8 text-[1.0625rem]">
+        <div className="prose-body mt-6 text-[1.0625rem] md:mt-8">
           {intro.split("\n\n").map((p, i) => (
             <p key={i}>{p}</p>
           ))}

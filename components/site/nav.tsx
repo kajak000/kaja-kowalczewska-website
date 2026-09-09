@@ -10,9 +10,13 @@ export type NavItem = { href: string; label: string };
 export function SiteNav({
   items,
   className = "",
+  itemClassName = "",
 }: {
   items: NavItem[];
   className?: string;
+  /// Applied to each link, so the same list can render as the inline desktop
+  /// row or as the stacked panel behind the mobile menu button.
+  itemClassName?: string;
 }) {
   const pathname = usePathname();
 
@@ -28,7 +32,7 @@ export function SiteNav({
               aria-current={active ? "page" : undefined}
               className={`text-[0.9375rem] font-medium transition-colors ${
                 active ? "text-teal" : "text-rose hover:text-plum"
-              }`}
+              } ${itemClassName}`}
             >
               {item.label}
             </Link>

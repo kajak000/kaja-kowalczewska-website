@@ -24,7 +24,7 @@ export default async function ContactPage() {
     <div className="container-page">
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
 
-      <div className="grid gap-8 py-16 md:grid-cols-3">
+      <div className="grid gap-8 py-10 md:grid-cols-3 md:py-16">
         <section className="border-t border-line pt-6">
           <p className="label-section">Email</p>
           {t("email.note") ? (
@@ -72,7 +72,7 @@ export default async function ContactPage() {
         </section>
       </div>
 
-      <div className="border-t border-line py-14">
+      <div className="border-t border-line py-10 md:py-14">
         <Paragraphs text={t("outro")} />
       </div>
     </div>

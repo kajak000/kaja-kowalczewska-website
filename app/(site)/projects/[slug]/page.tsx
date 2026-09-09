@@ -54,7 +54,7 @@ export default async function ProjectPage({
 
   return (
     <div className="container-page">
-      <header className="border-b border-line pb-12 pt-16 md:pt-24">
+      <header className="border-b border-line pb-10 pt-10 md:pb-12 md:pt-24">
         <p className="eyebrow">{project.acronym}</p>
         <h1 className="display mt-4 max-w-4xl text-3xl md:text-5xl">{project.title}</h1>
         <Link href="/projects" className="mt-8 inline-block text-sm link-underline">
@@ -62,19 +62,19 @@ export default async function ProjectPage({
         </Link>
       </header>
 
-      <div className="grid gap-14 py-14 md:grid-cols-[2fr_1fr]">
+      <div className="grid gap-10 py-10 md:grid-cols-[2fr_1fr] md:gap-14 md:py-14">
         <div>
           <Paragraphs text={project.overview || project.summary} />
 
           {sections.map(([heading, body]) => (
-            <section key={heading} className="mt-14">
+            <section key={heading} className="mt-10 md:mt-14">
               <h2 className="label-section">{heading}</h2>
               <Paragraphs text={body} className="mt-4" />
             </section>
           ))}
 
           {project.team ? (
-            <section className="mt-14">
+            <section className="mt-10 md:mt-14">
               <h2 className="label-section">Team</h2>
               <p className="prose-body mt-4">{project.team}</p>
             </section>
@@ -82,7 +82,7 @@ export default async function ProjectPage({
 
           {/* One output per line in the admin becomes one list item here. */}
           {project.outputs ? (
-            <section className="mt-14">
+            <section className="mt-10 md:mt-14">
               <h2 className="label-section">Selected outputs</h2>
               <ul className="mt-4 divide-y divide-line border-y border-line">
                 {project.outputs
@@ -103,14 +103,14 @@ export default async function ProjectPage({
               href={project.externalUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn mt-14"
+              className="btn mt-10 md:mt-14"
             >
               Project website
             </a>
           ) : null}
         </div>
 
-        <aside className="space-y-10">
+        <aside className="space-y-8 md:space-y-10">
           {project.imagePath ? (
             <Placeholder
               src={project.imagePath}

@@ -69,7 +69,7 @@ export default async function PublicationsPage({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-line py-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6 md:gap-6 md:py-8">
         <AreaFilter areas={areas} active={area} basePath="/publications" />
         <Suspense fallback={null}>
           <TypeFilter options={typeOptions} />
@@ -87,11 +87,11 @@ export default async function PublicationsPage({
       {years.map((year) => (
         <section
           key={year}
-          className="grid gap-6 border-t border-line py-10 md:grid-cols-[7rem_1fr]"
+          className="grid gap-4 border-t border-line py-8 md:grid-cols-[7rem_1fr] md:gap-6 md:py-10"
         >
           <h2 className="heading self-start text-2xl md:sticky md:top-32">{year}</h2>
 
-          <ol className="space-y-10">
+          <ol className="space-y-8 md:space-y-10">
             {publications
               .filter((p) => p.year === year)
               .map((publication) => {

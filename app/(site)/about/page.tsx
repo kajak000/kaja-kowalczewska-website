@@ -22,7 +22,7 @@ export default async function AboutPage() {
     <div className="container-page">
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
 
-      <div className="grid gap-14 py-16 md:grid-cols-[2fr_1fr]">
+      <div className="grid gap-10 py-10 md:grid-cols-[2fr_1fr] md:gap-14 md:py-16">
         <div>
           <Paragraphs text={t("intro")} />
 
@@ -31,7 +31,7 @@ export default async function AboutPage() {
             const body = t(bodyKey);
             if (!heading || !body) return null;
             return (
-              <section key={titleKey} className="mt-14">
+              <section key={titleKey} className="mt-10 md:mt-14">
                 <h2 className="heading text-2xl">{heading}</h2>
                 <Paragraphs text={body} className="mt-4" />
               </section>
@@ -39,15 +39,16 @@ export default async function AboutPage() {
           })}
         </div>
 
-        <aside className="space-y-8">
+        <aside className="order-first space-y-6 md:order-none md:space-y-8">
           <Placeholder
             src={settings.portraitPath}
             alt={settings.portraitAlt}
             label="Portrait"
             aspect="aspect-[3/4]"
+            className="max-w-56 md:max-w-none"
           />
           {settings.cvPath ? (
-            <a href={settings.cvPath} className="btn btn-primary w-full" download>
+            <a href={settings.cvPath} className="btn btn-primary w-full max-w-56 md:max-w-none" download>
               Download CV
             </a>
           ) : (

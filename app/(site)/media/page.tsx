@@ -33,7 +33,7 @@ export default async function MediaPage({
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
 
       {all.length > 0 ? (
-        <div className="py-12">
+        <div className="py-8 md:py-12">
           <AreaFilter areas={areas} active={area} basePath="/media" />
         </div>
       ) : null}
@@ -43,7 +43,7 @@ export default async function MediaPage({
           {area ? "No entries in this area yet." : "No entries yet. Add them from the admin."}
         </p>
       ) : (
-        <ul className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-10 py-10 md:grid-cols-2 md:gap-12 md:py-14 lg:grid-cols-3">
           {items.map((item) => {
             // The whole card is the link when there is one, since every entry
             // is a pointer to a piece published somewhere else.

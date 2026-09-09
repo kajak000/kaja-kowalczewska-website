@@ -30,7 +30,7 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-900">
       <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 md:px-6">
           <div className="flex items-center gap-3">
             <span className="text-sm font-medium">Site admin</span>
             <Link
@@ -52,14 +52,14 @@ export default async function AdminLayout({
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-6xl gap-10 px-6 py-8">
-        <nav className="w-44 shrink-0">
-          <ul className="space-y-1 text-sm">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row md:gap-10 md:px-6 md:py-8">
+        <nav className="md:w-44 md:shrink-0">
+          <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 text-sm md:mx-0 md:block md:space-y-1 md:overflow-visible md:px-0">
             {SECTIONS.map((section) => (
               <li key={section.href}>
                 <Link
                   href={section.href}
-                  className="block px-2 py-1.5 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900"
+                  className="block whitespace-nowrap border border-neutral-200 px-3 py-2 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 md:border-0 md:px-2 md:py-1.5"
                 >
                   {section.label}
                 </Link>

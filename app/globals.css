@@ -42,8 +42,16 @@
 
   --radius: 8px;
   --measure: 68ch;
-  --gutter: 1.5rem;
+  /* Narrower on a phone, where 1.5rem either side costs a tenth of the
+     readable width. Restored at the medium breakpoint. */
+  --gutter: 1.25rem;
   --container: 70rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 1.5rem;
+  }
 }
 
 @theme inline {
@@ -67,7 +75,15 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 7rem;
+  /* Clears the sticky header, which is one compact row on a phone and a
+     two-line block from the medium breakpoint up. */
+  scroll-padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 7rem;
+  }
 }
 
 body {
@@ -202,6 +218,7 @@ body {
     align-items: center;
     border: 1px solid var(--line);
     border-radius: 999px;
+    min-height: 2.375rem;
     padding: 0.4rem 0.95rem;
     font-size: 0.8125rem;
     color: var(--ink-muted);
@@ -227,6 +244,7 @@ body {
     gap: 0.5rem;
     border: 1px solid var(--rose);
     border-radius: var(--radius);
+    min-height: 2.75rem;
     padding: 0.7rem 1.4rem;
     font-size: 0.875rem;
     font-weight: 500;
@@ -270,5 +288,16 @@ body {
 
   .rule {
     border-color: var(--line);
+  }
+}
+
+/* On a touch screen the small inline actions — DOI, Read, Copy citation — are
+   twelve pixels of text with nothing around them. Give them a thumb-sized hit
+   area there without changing how they sit on a mouse-driven page. */
+@media (pointer: coarse) {
+  .action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
   }
 }

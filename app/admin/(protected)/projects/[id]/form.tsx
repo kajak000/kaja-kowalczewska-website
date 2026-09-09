@@ -178,7 +178,7 @@ export function ProjectForm({
           current={project?.imagePath}
           accept="image/png,image/jpeg,image/webp,image/svg+xml"
           label="Project image"
-          hint="Up to 4 MB. Until one is uploaded the page shows a placeholder."
+          hint="Large photos are resized automatically. Until one is uploaded the page shows a placeholder."
         />
         <Field label="Image description" hint="Read aloud by screen readers.">
           <Text name="imageAlt" defaultValue={project?.imageAlt ?? ""} />

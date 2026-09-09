@@ -91,7 +91,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           current={settings.portraitPath}
           accept="image/png,image/jpeg,image/webp"
           label="Portrait photo"
-          hint="Up to 4 MB. Shown on the homepage and beside the About text. A placeholder appears until one is added."
+          hint="Shown on the homepage and beside the About text. Large photos are resized automatically."
         />
         <Field label="Photo description" hint="Read aloud by screen readers.">
           <Text name="portraitAlt" defaultValue={settings.portraitAlt ?? ""} />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
+import { formatBytes, resizeImage } from "@/components/admin/resize-image";
 
 export function Field({
   label,
@@ -174,6 +175,10 @@ export function ErrorText({ message }: { message?: string }) {
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 /// File input that also offers a way to clear an already uploaded file.
+///
+/// Large photos are shrunk here in the browser rather than rejected, which
+/// keeps the upload under the request size limit and keeps the public pages
+/// light. Only files that cannot be resized, such as a large PDF, are refused.
 export function Upload({
   name,
   current,
@@ -187,7 +192,42 @@ export function Upload({
   label: string;
   hint?: string;
 }) {
-  const [tooLarge, setTooLarge] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [working, setWorking] = useState(false);
+
+  async function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const input = event.target;
+    const file = input.files?.[0];
+    setNotice(null);
+    setProblem(null);
+    if (!file) return;
+
+    setWorking(true);
+    try {
+      const result = await resizeImage(file);
+
+      if (result.file.size > MAX_UPLOAD_BYTES) {
+        setProblem(
+          `That file is ${formatBytes(result.file.size)} and cannot be made smaller automatically. Save it under 4 MB and choose it again.`,
+        );
+        input.value = "";
+        return;
+      }
+
+      if (result.resized) {
+        // Put the smaller file back into the input so the form submits it.
+        const transfer = new DataTransfer();
+        transfer.items.add(result.file);
+        input.files = transfer.files;
+        setNotice(
+          `Resized from ${formatBytes(result.fromBytes)} to ${formatBytes(result.toBytes)}.`,
+        );
+      }
+    } finally {
+      setWorking(false);
+    }
+  }
 
   return (
     <Field label={label} hint={hint}>
@@ -208,23 +248,14 @@ export function Upload({
         type="file"
         name={name}
         accept={accept}
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file && file.size > MAX_UPLOAD_BYTES) {
-            const mb = (file.size / 1024 / 1024).toFixed(1);
-            setTooLarge(
-              `That file is ${mb} MB. Save it under 4 MB and choose it again.`,
-            );
-            event.target.value = "";
-            return;
-          }
-          setTooLarge(null);
-        }}
+        onChange={handleChange}
         className="w-full text-sm text-neutral-700 file:mr-3 file:border file:border-neutral-300 file:bg-white file:px-3 file:py-1.5 file:text-sm"
       />
-      {tooLarge ? (
-        <p className="mt-2 text-sm text-red-700">{tooLarge}</p>
+      {working ? (
+        <p className="mt-2 text-sm text-neutral-500">Preparing the image...</p>
       ) : null}
+      {notice ? <p className="mt-2 text-sm text-neutral-600">{notice}</p> : null}
+      {problem ? <p className="mt-2 text-sm text-red-700">{problem}</p> : null}
     </Field>
   );
 }

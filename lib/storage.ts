@@ -16,7 +16,11 @@ const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
 const DOC_TYPES = ["application/pdf"];
-const MAX_BYTES = 8 * 1024 * 1024;
+// Vercel caps the body of a request to a function at 4.5 MB, and every upload
+// goes through a server action, so anything larger fails at the platform level
+// with an unhelpful error. Refuse it here instead, with a message that says
+// what to do.
+const MAX_BYTES = 4 * 1024 * 1024;
 
 const EXTENSIONS: Record<string, string> = {
   "image/png": ".png",
@@ -35,7 +39,10 @@ export async function store(
     return { error: `Unsupported file type: ${file.type || "unknown"}.` };
   }
   if (file.size > MAX_BYTES) {
-    return { error: "File is larger than 8 MB." };
+    return {
+      error:
+        "File is larger than 4 MB. Save it at a smaller size and try again.",
+    };
   }
 
   const name = `${randomUUID()}${EXTENSIONS[file.type] ?? ""}`;

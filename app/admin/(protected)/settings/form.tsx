@@ -89,7 +89,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           current={settings.cvPath}
           accept="application/pdf"
           label="CV as a PDF"
-          hint="Uploading one turns on the download button on the About page."
+          hint="Up to 4 MB. Uploading one turns on the download button on the About page."
         />
       </section>
 

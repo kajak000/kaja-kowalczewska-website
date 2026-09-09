@@ -61,7 +61,7 @@ export function MediaForm({
           current={item?.imagePath}
           accept="image/png,image/jpeg,image/webp,image/svg+xml"
           label="Image"
-          hint="A screenshot or photo from the piece. A grey placeholder shows until one is added."
+          hint="A screenshot or photo from the piece, up to 4 MB. A placeholder shows until one is added."
         />
         <Field label="Image description" hint="Read aloud by screen readers.">
           <Text name="imageAlt" defaultValue={item?.imageAlt ?? ""} />
@@ -121,7 +121,7 @@ export function MediaForm({
           current={item?.outletLogoPath}
           accept="image/png,image/jpeg,image/webp,image/svg+xml"
           label="Outlet logo"
-          hint="An SVG or transparent PNG works best."
+          hint="An SVG or transparent PNG works best. Up to 4 MB."
         />
         <Check
           name="featuredLogo"

@@ -15,6 +15,10 @@
   --paper: #ffffff;
   --tint: #faf8f6;
   --tint-strong: #f2efec;
+  /* A pale wash of the heading teal, for the closing panel. Related to the
+     dark footer without repeating it. */
+  --tint-teal: #eef4f4;
+  --line-teal: #d3e2e2;
 
   /* Ink. Neutral greys on purpose: previously every one of these carried a
      mauve cast, which is what made the whole site read pink. The faint tone
@@ -46,6 +50,8 @@
   --color-paper: var(--paper);
   --color-tint: var(--tint);
   --color-tint-strong: var(--tint-strong);
+  --color-tint-teal: var(--tint-teal);
+  --color-line-teal: var(--line-teal);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
@@ -243,18 +249,6 @@ body {
     background: var(--plum);
     border-color: var(--plum);
     color: #fff;
-  }
-
-  /* Buttons sitting on a dark teal band. */
-  .btn-on-dark {
-    border-color: var(--on-dark);
-    color: var(--on-dark);
-    background: transparent;
-  }
-
-  .btn-on-dark:hover {
-    background: var(--on-dark);
-    color: var(--teal);
   }
 
   /* Quiet inline action, used for copy-citation controls. */

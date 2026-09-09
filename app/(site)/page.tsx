@@ -179,30 +179,27 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* Closing call to action. A contained panel rather than a full-bleed
-          band, so it does not read as a second footer. */}
+      {/* Closing call to action. A pale panel rather than a dark one, so it
+          reads as part of the page instead of a second footer. */}
       <section className="container-page pt-20">
-        <div className="band-dark flex flex-col gap-8 rounded-lg px-8 py-12 md:flex-row md:items-center md:justify-between md:px-14 md:py-14">
+        <div className="flex flex-col gap-8 rounded-lg border border-line-teal bg-tint-teal px-8 py-12 md:flex-row md:items-center md:justify-between md:px-14 md:py-14">
           <div className="max-w-xl">
-            <h2
-              className="text-3xl md:text-4xl"
-              style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
-            >
+            <h2 className="heading text-3xl md:text-4xl">
               {t("contact.title", "Get in touch")}
             </h2>
             {t("contact.body") ? (
-              <p className="mt-4 leading-relaxed text-on-dark-muted">
+              <p className="mt-4 leading-relaxed text-ink-muted">
                 {t("contact.body")}
               </p>
             ) : null}
           </div>
 
           <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-on-dark">
+            <Link href="/contact" className="btn btn-primary">
               Contact
             </Link>
             {settings.email ? (
-              <a href={`mailto:${settings.email}`} className="btn btn-on-dark">
+              <a href={`mailto:${settings.email}`} className="btn">
                 {settings.email}
               </a>
             ) : null}

@@ -7,7 +7,6 @@ import {
   getPageContent,
   getProjects,
   getPublications,
-  getSettings,
   pageMetadata,
 } from "@/lib/content";
 import { yearRange } from "@/lib/constants";
@@ -15,9 +14,8 @@ import { yearRange } from "@/lib/constants";
 export const generateMetadata = () => pageMetadata("home");
 
 export default async function HomePage() {
-  const [t, settings, areas, projects, publications, media] = await Promise.all([
+  const [t, areas, projects, publications, media] = await Promise.all([
     getPageContent("home"),
-    getSettings(),
     getExpertiseAreas(),
     getProjects(),
     getPublications(),
@@ -194,15 +192,10 @@ export default async function HomePage() {
             ) : null}
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="shrink-0">
             <Link href="/contact" className="btn btn-primary">
               Contact
             </Link>
-            {settings.email ? (
-              <a href={`mailto:${settings.email}`} className="btn">
-                {settings.email}
-              </a>
-            ) : null}
           </div>
         </div>
       </section>

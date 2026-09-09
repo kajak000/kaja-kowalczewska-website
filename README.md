@@ -70,6 +70,11 @@ returned URL, so nothing else in the app knows which path was taken.
 Hosting is the Vercel Hobby plan, the database is Neon and file storage is
 Vercel Blob, all installed from the Vercel dashboard.
 
+All three live in London. `vercel.json` pins the functions to `lhr1` so the
+code runs beside the database rather than in Vercel's Washington default,
+which would put an Atlantic round trip on every database query. If the
+database is ever moved, move this too.
+
 1. Push this repository to GitHub and import it as a new Vercel project.
 2. In the project's Storage tab, add **Neon** from the marketplace, with the
    custom prefix `DATABASE`. It sets `DATABASE_URL` and

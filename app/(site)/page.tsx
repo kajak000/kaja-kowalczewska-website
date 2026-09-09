@@ -179,21 +179,25 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* Closing call to action */}
-      <section className="band-dark">
-        <div className="container-page py-20">
-          <h2
-            className="text-3xl md:text-4xl"
-            style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
-          >
-            {t("contact.title", "Get in touch")}
-          </h2>
-          {t("contact.body") ? (
-            <p className="mt-5 max-w-2xl leading-relaxed text-on-dark-muted">
-              {t("contact.body")}
-            </p>
-          ) : null}
-          <div className="mt-10 flex flex-wrap gap-3">
+      {/* Closing call to action. A contained panel rather than a full-bleed
+          band, so it does not read as a second footer. */}
+      <section className="container-page pt-20">
+        <div className="band-dark flex flex-col gap-8 rounded-lg px-8 py-12 md:flex-row md:items-center md:justify-between md:px-14 md:py-14">
+          <div className="max-w-xl">
+            <h2
+              className="text-3xl md:text-4xl"
+              style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+            >
+              {t("contact.title", "Get in touch")}
+            </h2>
+            {t("contact.body") ? (
+              <p className="mt-4 leading-relaxed text-on-dark-muted">
+                {t("contact.body")}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="flex shrink-0 flex-wrap gap-3">
             <Link href="/contact" className="btn btn-on-dark">
               Contact
             </Link>
@@ -205,6 +209,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
     </>
   );
 }

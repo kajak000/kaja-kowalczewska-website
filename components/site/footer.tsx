@@ -10,7 +10,7 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="band-dark mt-24">
+    <footer className="band-dark mt-20">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3">
         <div>
           <p

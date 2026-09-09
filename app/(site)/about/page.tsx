@@ -1,0 +1,57 @@
+import { Placeholder } from "@/components/site/placeholder";
+import { PageHeader, Paragraphs } from "@/components/site/section";
+import { getPageContent, getSettings, pageMetadata } from "@/lib/content";
+
+export const generateMetadata = () => pageMetadata("about");
+
+export default async function AboutPage() {
+  const [t, settings] = await Promise.all([
+    getPageContent("about"),
+    getSettings(),
+  ]);
+
+  const sections = [
+    ["applied.title", "applied.body"],
+    ["education.title", "education.body"],
+    ["awards.title", "awards.body"],
+    ["teaching.title", "teaching.body"],
+    ["collaborations.title", "collaborations.body"],
+  ] as const;
+
+  return (
+    <div className="container-page">
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
+
+      <div className="grid gap-14 py-16 md:grid-cols-[2fr_1fr]">
+        <div>
+          <Paragraphs text={t("intro")} />
+
+          {sections.map(([titleKey, bodyKey]) => {
+            const heading = t(titleKey);
+            const body = t(bodyKey);
+            if (!heading || !body) return null;
+            return (
+              <section key={titleKey} className="mt-14">
+                <h2 className="heading text-2xl">{heading}</h2>
+                <Paragraphs text={body} className="mt-4" />
+              </section>
+            );
+          })}
+        </div>
+
+        <aside className="space-y-8">
+          <Placeholder label="Portrait" aspect="aspect-[3/4]" />
+          {settings.cvPath ? (
+            <a href={settings.cvPath} className="btn btn-primary w-full" download>
+              Download CV
+            </a>
+          ) : (
+            <p className="text-xs text-ink-faint">
+              CV download appears here once a PDF is uploaded in the admin.
+            </p>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}

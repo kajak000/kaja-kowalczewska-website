@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dr Kaja Kowalczewska — website
 
-## Getting Started
+Next.js site with a small custom admin. The public pages are a black and white
+wireframe; see [STRUCTURE.md](STRUCTURE.md) for the site structure, content
+model, and the decisions behind them.
 
-First, run the development server:
+## Running it locally
+
+The app needs a Postgres connection string. The free Neon database created
+through Vercel is the easiest source: copy its URL into `.env` as
+`DATABASE_URL`. There is no SQLite fallback.
 
 ```bash
+npm install
+npx prisma migrate deploy
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is at http://localhost:3000 and the admin at
+http://localhost:3000/admin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Seeded credentials are `kaja` / `change-me-on-first-login`. Change the password
+from Settings on first sign in, or set `ADMIN_USERNAME` and `ADMIN_PASSWORD`
+before seeding.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string. Injected on Vercel by the Neon integration |
+| `AUTH_SECRET` | Signs the admin session cookie, 32 characters minimum |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob. Injected on Vercel. Unset locally, so uploads fall back to `public/uploads` |
 
-To learn more about Next.js, take a look at the following resources:
+## How content flows
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Three collections drive the site: projects, publications, and media. They link
+to each other and to expertise areas through relations that can be edited from
+either side in the admin. A media
+entry is a news link: an image, a title, a description and a URL, with an
+optional outlet, date and type. Each
+project and publication carries one or more expertise areas, and that single tag
+powers the filters on both list pages, the related projects on the expertise
+page, and the related publications in a project's sidebar. The dashboard warns
+about entries with no area, because those disappear from every filtered view.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Editorial prose lives in `PageContent` as a fixed set of fields defined by the
+seed. Kaja edits the values; the keys cannot be added or removed from the admin.
 
-## Deploy on Vercel
+Public pages are prerendered, so every admin write calls `revalidateSite()`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where the content came from
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Everything seeded is transcribed from Kaja's own documents: one per project,
+plus Expertise, Publications and Contact. `prisma/seed.ts` is the record of
+that transcription. Re-running the seed replaces all content except the admin
+account.
+
+## Images
+
+Every image slot renders a placeholder until a file is uploaded, so the site is
+presentable while it is still empty. Uploads go to Vercel Blob when
+`BLOB_READ_WRITE_TOKEN` is present, and to `public/uploads` on disk when it is
+not, so the admin still works offline. Either way a model stores only the
+returned URL, so nothing else in the app knows which path was taken.
+
+## Deploying to Vercel
+
+Hosting is the Vercel Hobby plan, the database is Neon and file storage is
+Vercel Blob, all installed from the Vercel dashboard.
+
+1. Push this repository to GitHub and import it as a new Vercel project.
+2. In the project's Storage tab, add **Neon** from the marketplace. It sets
+   `DATABASE_URL` for you.
+3. In the same tab, add **Blob**. It sets `BLOB_READ_WRITE_TOKEN` for you.
+4. Add `AUTH_SECRET` as an environment variable. Generate one with
+   `openssl rand -base64 32`.
+5. Deploy. The build runs `prisma generate`, then `prisma migrate deploy`,
+   then `next build`, so the schema is created on the first deploy.
+6. Seed the content once, from your machine, with `DATABASE_URL` set to the
+   Neon connection string:
+
+   ```bash
+   npm run db:seed
+   ```
+
+7. Sign in at `/admin` and change the password immediately.
+
+Re-running the seed replaces all content except the admin account, so do it
+once and then edit through the admin.

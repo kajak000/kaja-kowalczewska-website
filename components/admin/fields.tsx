@@ -1,0 +1,210 @@
+"use client";
+
+import { useFormStatus } from "react-dom";
+
+export function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="block text-sm font-medium text-neutral-800">{label}</span>
+      {hint ? <span className="mt-0.5 block text-xs text-neutral-500">{hint}</span> : null}
+      <div className="mt-1.5">{children}</div>
+    </label>
+  );
+}
+
+const inputClass =
+  "w-full border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 outline-none focus:border-neutral-900";
+
+export function Text(props: React.InputHTMLAttributes<HTMLInputElement>) {
+  return <input {...props} className={inputClass} />;
+}
+
+export function Area(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea {...props} className={`${inputClass} min-h-28 leading-relaxed`} />;
+}
+
+export function Select({
+  options,
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement> & {
+  options: Record<string, string>;
+}) {
+  return (
+    <select {...props} className={inputClass}>
+      {Object.entries(options).map(([value, text]) => (
+        <option key={value} value={value}>
+          {text}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+export function Check({
+  label,
+  ...props
+}: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+  return (
+    <label className="flex items-center gap-2 text-sm text-neutral-800">
+      <input type="checkbox" {...props} className="size-4 accent-neutral-900" />
+      {label}
+    </label>
+  );
+}
+
+/// Expertise tags. Every project and publication should carry at least one.
+export function AreaChecks({
+  areas,
+  selected,
+  name = "areaIds",
+}: {
+  areas: { id: string; title: string }[];
+  selected: string[];
+  name?: string;
+}) {
+  return (
+    <div className="space-y-2 border border-neutral-300 bg-white p-3">
+      {areas.map((area) => (
+        <Check
+          key={area.id}
+          name={name}
+          value={area.id}
+          label={area.title}
+          defaultChecked={selected.includes(area.id)}
+        />
+      ))}
+    </div>
+  );
+}
+
+/// Generic many-to-many picker. Used for linking projects, publications and
+/// media to each other and to expertise areas. The same relation can be edited
+/// from either side, so ticking a publication inside a project is identical to
+/// ticking that project inside the publication.
+export function RelationChecks({
+  name,
+  items,
+  selected,
+  empty = "Nothing to link yet.",
+}: {
+  name: string;
+  items: { id: string; label: string; sub?: string }[];
+  selected: string[];
+  empty?: string;
+}) {
+  if (items.length === 0) {
+    return <p className="text-sm text-neutral-500">{empty}</p>;
+  }
+  return (
+    <div className="max-h-72 space-y-2 overflow-y-auto border border-neutral-300 bg-white p-3">
+      {items.map((item) => (
+        <label
+          key={item.id}
+          className="flex items-start gap-2 text-sm text-neutral-800"
+        >
+          <input
+            type="checkbox"
+            name={name}
+            value={item.id}
+            defaultChecked={selected.includes(item.id)}
+            className="mt-0.5 size-4 shrink-0 accent-neutral-900"
+          />
+          <span>
+            {item.label}
+            {item.sub ? (
+              <span className="block text-xs text-neutral-500">{item.sub}</span>
+            ) : null}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+export function Submit({ children = "Save" }: { children?: React.ReactNode }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="bg-neutral-900 px-4 py-2 text-sm text-white disabled:opacity-50"
+    >
+      {pending ? "Saving..." : children}
+    </button>
+  );
+}
+
+/// Delete always names what is about to go.
+export function DeleteButton({ name }: { name: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      onClick={(event) => {
+        if (!confirm(`Delete "${name}"? This cannot be undone.`)) {
+          event.preventDefault();
+        }
+      }}
+      className="border border-red-300 px-3 py-2 text-sm text-red-700 hover:bg-red-50 disabled:opacity-50"
+    >
+      {pending ? "Deleting..." : "Delete"}
+    </button>
+  );
+}
+
+export function ErrorText({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <p className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+      {message}
+    </p>
+  );
+}
+
+/// File input that also offers a way to clear an already uploaded file.
+export function Upload({
+  name,
+  current,
+  accept,
+  label,
+  hint,
+}: {
+  name: string;
+  current?: string | null;
+  accept: string;
+  label: string;
+  hint?: string;
+}) {
+  return (
+    <Field label={label} hint={hint}>
+      {current ? (
+        <div className="mb-2 flex items-center gap-3">
+          <a
+            href={current}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-neutral-700 underline"
+          >
+            Current file
+          </a>
+          <Check name={`${name}Remove`} value="1" label="Remove" />
+        </div>
+      ) : null}
+      <input
+        type="file"
+        name={name}
+        accept={accept}
+        className="w-full text-sm text-neutral-700 file:mr-3 file:border file:border-neutral-300 file:bg-white file:px-3 file:py-1.5 file:text-sm"
+      />
+    </Field>
+  );
+}

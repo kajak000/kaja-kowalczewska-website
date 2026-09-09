@@ -1,0 +1,242 @@
+// Dr Kaja Kowalczewska — data model
+// See STRUCTURE.md for the reasoning behind each model.
+//
+// Postgres, hosted on Neon and provisioned through the Vercel Marketplace,
+// which injects DATABASE_URL automatically. Local development points at the
+// same kind of connection string; there is no SQLite path any more.
+//
+// The models avoid native enums and Json columns so the schema stays portable
+// to any other Postgres host.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Failed sign-in attempts, keyed by the username that was tried. Held in the
+/// database rather than in memory because each serverless instance has its own
+/// memory, which would make an in-process lockout trivial to sidestep.
+model LoginAttempt {
+  username String   @id
+  count    Int      @default(0)
+  firstAt  DateTime @default(now())
+}
+
+/// Single administrator. No public signup.
+model AdminUser {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  passwordHash String
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+/// The three research areas. Shared tag across projects and publications.
+model ExpertiseArea {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  /// Question-style opening line on the homepage card.
+  hook        String  @default("")
+  /// Short line used on the homepage card, below the hook.
+  cardSummary String
+  /// Framing paragraph at the top of the section on the expertise page.
+  lead        String
+  /// Full essay.
+  body        String
+  order       Int     @default(0)
+  published   Boolean @default(true)
+
+  projects     Project[]
+  publications Publication[]
+  mediaItems   MediaItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+/// Research projects. The only collection with detail pages.
+model Project {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  title   String
+  /// FVTV, DIGDEM, ARMADA and so on. Used as the card label everywhere.
+  acronym String
+  summary String
+
+  /// academic-research | applied-policy | civil-society
+  projectType String
+
+  yearStart Int
+  yearEnd   Int?
+  /// ongoing | completed
+  status    String @default("ongoing")
+
+  // Narrative sections. Each is optional and hidden when empty.
+  overview       String?
+  researchDesign String?
+  role           String?
+  team           String?
+  /// Selected outputs, one per line.
+  outputs        String?
+
+  // Grant metadata. Each is optional and hidden when empty.
+  funder          String?
+  programme       String?
+  referenceNumber String?
+  hostInstitution String?
+  secondment      String?
+  projectLead     String?
+  totalBudget     String?
+
+  imagePath   String?
+  imageAlt    String?
+  externalUrl String?
+
+  metaTitle       String?
+  metaDescription String?
+
+  featured  Boolean @default(false)
+  order     Int     @default(0)
+  published Boolean @default(true)
+
+  expertiseAreas ExpertiseArea[]
+  /// Publications produced by this project. Editable from either side.
+  publications   Publication[]
+  mediaItems     MediaItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+  @@index([featured])
+}
+
+/// Publications. List only, each links out to the source.
+model Publication {
+  id      String  @id @default(cuid())
+  title   String
+  authors String
+  venue   String?
+  year    Int
+
+  /// journal-article | book | book-chapter | report | conference-paper
+  type     String @default("journal-article")
+  /// EN | PL | FR
+  language String @default("EN")
+
+  doi        String?
+  url        String?
+  openAccess Boolean @default(false)
+  abstract   String?
+
+  featured  Boolean @default(false)
+  order     Int     @default(0)
+  published Boolean @default(true)
+
+  expertiseAreas ExpertiseArea[]
+  /// Projects this publication came out of. Editable from either side.
+  projects       Project[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([year])
+  @@index([featured])
+}
+
+/// News items about Kaja. Each is a link out to the piece, with an image,
+/// a title and a short description.
+model MediaItem {
+  id          String  @id @default(cuid())
+  title       String
+  description String?
+  url         String?
+
+  imagePath String?
+  imageAlt  String?
+
+  /// Publication, broadcaster or host. Optional.
+  outlet String?
+  date   DateTime @default(now())
+
+  /// press-mention | interview | podcast | panel | lecture
+  type     String @default("press-mention")
+  language String @default("EN")
+
+  /// Separate from the item image: a logo for the homepage press strip.
+  outletLogoPath String?
+  featuredLogo   Boolean @default(false)
+
+  order     Int     @default(0)
+  published Boolean @default(true)
+
+  expertiseAreas ExpertiseArea[]
+  projects       Project[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+}
+
+/// Current appointments, shown in the header and footer of every page.
+model Position {
+  id          String  @id @default(cuid())
+  title       String
+  institution String
+  order       Int     @default(0)
+  published   Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+/// Editorial prose and per-page SEO, as a fixed set of fields defined by the
+/// seed. Kaja edits values; she cannot add or remove keys.
+model PageContent {
+  id    String @id @default(cuid())
+  /// home | expertise | projects | publications | media | about | contact
+  page  String
+  key   String
+  label String
+  /// text | textarea | richtext
+  kind  String @default("text")
+  value String @default("")
+  /// Optional hint shown under the field in the admin.
+  help  String?
+  order Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([page, key])
+  @@index([page, order])
+}
+
+/// Single row, id is always "settings".
+model SiteSettings {
+  id               String  @id @default("settings")
+  displayName      String  @default("dr Kaja Kowalczewska")
+  tagline          String  @default("")
+  email            String  @default("")
+  orcidUrl         String?
+  researchGateUrl  String?
+  linkedInUrl      String?
+  /// Comma separated, in display order.
+  workingLanguages String  @default("English, Polish, French")
+  cvPath           String?
+  footerText       String  @default("")
+
+  updatedAt DateTime @updatedAt
+}

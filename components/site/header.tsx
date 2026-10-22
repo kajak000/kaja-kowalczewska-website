@@ -35,8 +35,11 @@ export async function SiteHeader() {
             </ul>
           ) : null}
         </div>
-        <nav className="hidden md:block">
-          <SiteNav items={NAV} className="flex flex-wrap justify-end gap-x-7 gap-y-2" />
+        {/* One row, never wrapped. Below the large breakpoint the menu button
+            takes over, because seven links at body size no longer fit beside
+            the name and positions. */}
+        <nav className="hidden shrink-0 lg:block">
+          <SiteNav items={NAV} className="flex gap-x-7 whitespace-nowrap" />
         </nav>
         <MobileNav items={NAV} />
       </div>

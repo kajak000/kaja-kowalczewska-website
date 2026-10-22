@@ -30,7 +30,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         onClick={() => setOpenedAt(open ? null : pathname)}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        className="-mr-2 inline-flex min-h-11 items-center gap-2 px-2 text-body font-medium text-rose md:hidden"
+        className="-mr-2 inline-flex min-h-11 items-center gap-2 px-2 text-body font-medium text-rose lg:hidden"
       >
         {open ? "Close" : "Menu"}
         <span aria-hidden="true" className="flex w-4 flex-col gap-[3px]">
@@ -43,7 +43,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
       {open ? (
         <div
           id="mobile-nav"
-          className="absolute inset-x-0 top-full border-b border-line bg-paper shadow-sm md:hidden"
+          className="absolute inset-x-0 top-full border-b border-line bg-paper shadow-sm lg:hidden"
         >
           <SiteNav
             items={items}

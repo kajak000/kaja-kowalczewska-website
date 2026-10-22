@@ -7,12 +7,17 @@ export function Placeholder({
   label = "Image",
   className = "",
   aspect = "aspect-[4/3]",
+  fit = "cover",
 }: {
   src?: string | null;
   alt?: string | null;
   label?: string;
   className?: string;
   aspect?: string;
+  /// "cover" fills the frame and crops what does not fit, which suits a
+  /// portrait. "contain" shows the whole image inside the frame on a soft
+  /// background, which suits logos, screenshots and covers of any shape.
+  fit?: "cover" | "contain";
 }) {
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -20,7 +25,9 @@ export function Placeholder({
       <img
         src={src}
         alt={alt ?? ""}
-        className={`${aspect} w-full rounded-lg border border-line object-cover ${className}`}
+        className={`${aspect} w-full rounded-lg border border-line ${
+          fit === "contain" ? "bg-tint object-contain" : "object-cover"
+        } ${className}`}
       />
     );
   }

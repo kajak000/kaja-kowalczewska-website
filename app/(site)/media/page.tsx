@@ -55,6 +55,7 @@ export default async function MediaPage({
                   alt={item.imageAlt}
                   label="Image"
                   aspect="aspect-[16/10]"
+                  fit="contain"
                 />
                 <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-faint">
                   {item.outlet ? <span className="text-ink-faint">{item.outlet}</span> : null}
@@ -79,15 +80,21 @@ export default async function MediaPage({
                   {item.expertiseAreas.map((a) => (
                     <span key={a.id}>{a.title}</span>
                   ))}
-                  {item.projects.map((project) => (
-                    <Link
-                      key={project.id}
-                      href={`/projects/${project.slug}`}
-                      className="transition-colors hover:text-rose"
-                    >
-                      {project.acronym}
-                    </Link>
-                  ))}
+                  {item.projects.map((project) =>
+                    // A link cannot sit inside the card's own link, so the
+                    // project name is plain text whenever the card links out.
+                    item.url ? (
+                      <span key={project.id}>{project.acronym}</span>
+                    ) : (
+                      <Link
+                        key={project.id}
+                        href={`/projects/${project.slug}`}
+                        className="transition-colors hover:text-rose"
+                      >
+                        {project.acronym}
+                      </Link>
+                    ),
+                  )}
                 </p>
                 {item.url ? (
                   <span className="mt-4 inline-block text-sm link-underline">

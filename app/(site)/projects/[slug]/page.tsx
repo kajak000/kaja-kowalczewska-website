@@ -118,6 +118,7 @@ export default async function ProjectPage({
               alt={project.imageAlt}
               label="Image"
               aspect="aspect-[4/3]"
+              fit="contain"
             />
           ) : null}
 

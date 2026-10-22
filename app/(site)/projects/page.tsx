@@ -44,7 +44,12 @@ export default async function ProjectsPage({
           {projects.map((project) => (
             <li key={project.id} className="flex flex-col">
               <Link href={`/projects/${project.slug}`} className="group flex flex-col">
-                <Placeholder src={project.imagePath} alt={project.imageAlt} label="Image" />
+                <Placeholder
+                  src={project.imagePath}
+                  alt={project.imageAlt}
+                  label="Image"
+                  fit="contain"
+                />
                 <p className="eyebrow-quiet mt-5">{project.acronym}</p>
                 <h2 className="subheading mt-2 text-xl group-hover:text-rose">
                   {project.title}

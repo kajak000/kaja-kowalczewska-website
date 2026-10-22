@@ -88,6 +88,7 @@ export default async function HomePage() {
                     src={project.imagePath}
                     alt={project.imageAlt}
                     label="Image"
+                    fit="contain"
                   />
                   <p className="eyebrow-quiet mt-5">{project.acronym}</p>
                   <h3 className="subheading mt-2 text-xl group-hover:text-rose">
@@ -202,6 +203,7 @@ export default async function HomePage() {
                     alt={item.outlet}
                     label="Logo"
                     aspect="aspect-[3/1]"
+                    fit="contain"
                   />
                 </li>
               ))}

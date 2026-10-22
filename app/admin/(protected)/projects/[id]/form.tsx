@@ -6,6 +6,7 @@ import {
   AreaChecks,
   Check,
   RelationChecks,
+  RichArea,
   ErrorText,
   Field,
   Select,
@@ -122,19 +123,19 @@ export function ProjectForm({
           paragraphs with a blank line.
         </p>
         <Field label="Overview">
-          <Area name="overview" defaultValue={project?.overview ?? ""} rows={8} />
+          <RichArea name="overview" defaultValue={project?.overview ?? ""} rows={8} />
         </Field>
         <Field label="Research design">
-          <Area name="researchDesign" defaultValue={project?.researchDesign ?? ""} rows={6} />
+          <RichArea name="researchDesign" defaultValue={project?.researchDesign ?? ""} rows={6} />
         </Field>
         <Field label="My role">
-          <Area name="role" defaultValue={project?.role ?? ""} rows={5} />
+          <RichArea name="role" defaultValue={project?.role ?? ""} rows={5} />
         </Field>
         <Field label="Team">
           <Text name="team" defaultValue={project?.team ?? ""} />
         </Field>
         <Field label="Selected outputs" hint="One output per line. Each line becomes a row on the project page.">
-          <Area name="outputs" defaultValue={project?.outputs ?? ""} rows={8} />
+          <RichArea blocks={false} name="outputs" defaultValue={project?.outputs ?? ""} rows={8} />
         </Field>
       </section>
 

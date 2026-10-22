@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Placeholder } from "@/components/site/placeholder";
+import { Inline } from "@/components/site/rich-text";
 import { Paragraphs } from "@/components/site/section";
 import { getProjectBySlug, getProjectBySlugWithLinks, getProjects } from "@/lib/content";
 import { PROJECT_TYPES, label, yearRange } from "@/lib/constants";
@@ -56,7 +57,7 @@ export default async function ProjectPage({
     <div className="container-page">
       <header className="border-b border-line pb-10 pt-10 md:pb-12 md:pt-24">
         <p className="eyebrow">{project.acronym}</p>
-        <h1 className="display mt-4 max-w-4xl text-3xl md:text-5xl">{project.title}</h1>
+        <h1 className="display mt-4 max-w-4xl text-3xl md:text-4xl">{project.title}</h1>
         <Link href="/projects" className="mt-8 inline-block text-sm link-underline">
           Back to projects
         </Link>
@@ -91,7 +92,7 @@ export default async function ProjectPage({
                   .filter(Boolean)
                   .map((line, i) => (
                     <li key={i} className="py-4 text-sm text-ink-muted leading-relaxed">
-                      {line}
+                      <Inline text={line} />
                     </li>
                   ))}
               </ul>
@@ -143,7 +144,7 @@ export default async function ProjectPage({
             <dl className="mt-3 divide-y divide-line border-t border-line">
               {details.map(([term, value]) => (
                 <div key={term} className="py-3">
-                  <dt className="text-xs text-ink-faint">{term}</dt>
+                  <dt className="text-sm text-ink-faint">{term}</dt>
                   <dd className="mt-1 text-sm text-ink">{value}</dd>
                 </div>
               ))}
@@ -158,7 +159,7 @@ export default async function ProjectPage({
                 {project.publications.map((publication) => (
                   <li key={publication.id}>
                     <p className="text-sm leading-snug">{publication.title}</p>
-                    <p className="mt-1 text-xs text-ink-faint">
+                    <p className="mt-1 text-sm text-ink-faint">
                       {publication.authors} · {publication.year}
                     </p>
                     {publication.doi || publication.url ? (
@@ -170,7 +171,7 @@ export default async function ProjectPage({
                         }
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-block text-xs link-underline"
+                        className="mt-1 inline-block text-sm link-underline"
                       >
                         Read
                       </a>
@@ -206,7 +207,7 @@ export default async function ProjectPage({
                       <p className="text-sm leading-snug">{item.title}</p>
                     )}
                     {item.outlet ? (
-                      <p className="mt-1 text-xs text-ink-faint">{item.outlet}</p>
+                      <p className="mt-1 text-sm text-ink-faint">{item.outlet}</p>
                     ) : null}
                   </li>
                 ))}

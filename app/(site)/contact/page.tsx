@@ -1,3 +1,4 @@
+import { EmailLink } from "@/components/site/email-link";
 import { PageHeader, Paragraphs } from "@/components/site/section";
 import { getPageContent, getSettings, pageMetadata } from "@/lib/content";
 
@@ -24,23 +25,23 @@ export default async function ContactPage() {
     <div className="container-page">
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
 
-      <div className="grid gap-8 py-10 md:grid-cols-3 md:py-16">
-        <section className="border-t border-line pt-6">
+      <div className="grid gap-10 py-10 md:grid-cols-3 md:gap-12 md:py-16">
+        <section>
           <p className="label-section">Email</p>
           {t("email.note") ? (
             <p className="mt-3 text-sm text-ink-muted">{t("email.note")}</p>
           ) : null}
           {settings.email ? (
-            <a
-              href={`mailto:${settings.email}`}
-              className="mt-4 inline-block text-sm link-underline"
-            >
-              {settings.email}
-            </a>
+            <div className="mt-4 text-sm">
+              <EmailLink
+                encoded={Buffer.from(settings.email).toString("base64")}
+                className="link-underline"
+              />
+            </div>
           ) : null}
         </section>
 
-        <section className="border-t border-line pt-6">
+        <section>
           <p className="label-section">Research profiles</p>
           {t("profiles.note") ? (
             <p className="mt-3 text-sm text-ink-muted">{t("profiles.note")}</p>
@@ -56,13 +57,13 @@ export default async function ContactPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-xs text-ink-faint">
+            <p className="mt-4 text-sm text-ink-faint">
               Profile links appear here once added in the admin.
             </p>
           )}
         </section>
 
-        <section className="border-t border-line pt-6">
+        <section>
           <p className="label-section">Working languages</p>
           <ul className="mt-4 space-y-2 text-sm text-ink-muted">
             {languages.map((language) => (
@@ -72,7 +73,7 @@ export default async function ContactPage() {
         </section>
       </div>
 
-      <div className="border-t border-line py-10 md:py-14">
+      <div className="pb-10 md:pb-14">
         <Paragraphs text={t("outro")} />
       </div>
     </div>

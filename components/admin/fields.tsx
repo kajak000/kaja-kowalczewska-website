@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { formatBytes, resizeImage } from "@/components/admin/resize-image";
 
@@ -31,6 +31,61 @@ export function Text(props: React.InputHTMLAttributes<HTMLInputElement>) {
 
 export function Area(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea {...props} className={`${inputClass} min-h-28 leading-relaxed`} />;
+}
+
+/// Textarea for text that is shown on the public site, with buttons for the two
+/// marks the site understands: links and highlights. The buttons wrap whatever
+/// is selected, so nobody has to remember the symbols.
+export function RichArea({
+  blocks = true,
+  ...props
+}: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { blocks?: boolean }) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+
+  function wrap(before: string, after: string, fallback: string, urlPrompt?: string) {
+    const el = ref.current;
+    if (!el) return;
+    const selected = el.value.slice(el.selectionStart, el.selectionEnd) || fallback;
+    let closing = after;
+    if (urlPrompt) {
+      const url = window.prompt(urlPrompt, "https://");
+      if (!url || url === "https://") return;
+      closing = `](${url.trim()})`;
+    }
+    el.setRangeText(`${before}${selected}${closing}`, el.selectionStart, el.selectionEnd, "end");
+    el.focus();
+  }
+
+  const button =
+    "border border-neutral-300 bg-white px-2.5 py-1 text-xs text-neutral-800 hover:bg-neutral-50";
+
+  return (
+    <div>
+      <div className="mb-1.5 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          className={button}
+          onClick={() => wrap("[", "", "link text", "Where should the link go? Paste the full web address.")}
+        >
+          Link
+        </button>
+        <button type="button" className={button} onClick={() => wrap("==", "==", "highlighted text")}>
+          Highlight
+        </button>
+        <span className="text-xs text-neutral-500">
+          Select some text first, then press a button.
+          {blocks
+            ? " Press Enter twice for a new paragraph. Start a line with “- ” for a bullet or “## ” for a subheading."
+            : ""}
+        </span>
+      </div>
+      <textarea
+        ref={ref}
+        {...props}
+        className={`${inputClass} min-h-28 leading-relaxed`}
+      />
+    </div>
+  );
 }
 
 export function Select({

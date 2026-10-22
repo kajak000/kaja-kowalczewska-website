@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { EmailLink } from "@/components/site/email-link";
 import { NAV } from "@/components/site/header";
 import { getLastUpdated, getPositions, getSettings } from "@/lib/content";
+import { Inline } from "@/components/site/rich-text";
 
 export async function SiteFooter() {
   const [settings, positions, lastUpdated] = await Promise.all([
@@ -27,7 +29,7 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-on-dark-muted">
+          <p className="text-sm font-semibold uppercase tracking-[0.1em] text-on-dark-muted">
             Menu
           </p>
           <ul className="mt-2 space-y-0.5 text-sm">
@@ -47,26 +49,27 @@ export async function SiteFooter() {
         <div>
           {settings.footerText ? (
             <p className="text-sm leading-relaxed text-on-dark-muted">
-              {settings.footerText}
+              <Inline text={settings.footerText} />
             </p>
           ) : null}
           {settings.email ? (
-            <a
-              href={`mailto:${settings.email}`}
-              className="mt-4 inline-block text-sm text-on-dark underline underline-offset-4"
-            >
-              {settings.email}
-            </a>
+            <div className="mt-4 text-sm">
+              <EmailLink
+                encoded={Buffer.from(settings.email).toString("base64")}
+                className="text-on-dark underline underline-offset-4"
+                actionClassName="text-on-dark-muted transition-colors hover:text-on-dark"
+              />
+            </div>
           ) : null}
         </div>
       </div>
 
       <div className="container-page flex flex-wrap items-center justify-between gap-3 border-t border-white/15 py-6">
-        <p className="text-xs text-on-dark-muted">
+        <p className="text-sm text-on-dark-muted">
           © {new Date().getFullYear()} {settings.displayName}
         </p>
         {lastUpdated ? (
-          <p className="text-xs text-on-dark-muted">
+          <p className="text-sm text-on-dark-muted">
             Last updated{" "}
             {lastUpdated.toLocaleDateString("en-GB", {
               day: "numeric",

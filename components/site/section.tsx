@@ -1,3 +1,16 @@
+import { Fragment } from "react";
+import { Inline } from "@/components/site/rich-text";
+
+/// Splits stored text into paragraphs at blank lines. Browsers submit textarea
+/// line breaks as CRLF, so a blank line arrives as "\r\n\r\n" and a plain
+/// split on "\n\n" never matches. Lines holding only spaces count as blank.
+function splitParagraphs(text: string): string[] {
+  return text
+    .split(/\r?\n[ \t]*(?:\r?\n[ \t]*)+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -32,9 +45,11 @@ export function PageHeader({
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h1 className="display mt-4 max-w-4xl text-4xl md:text-6xl">{title}</h1>
       {intro ? (
-        <div className="prose-body mt-6 text-[1.0625rem] md:mt-8">
-          {intro.split("\n\n").map((p, i) => (
-            <p key={i}>{p}</p>
+        <div className="prose-body mt-6 text-body md:mt-8">
+          {splitParagraphs(intro).map((p, i) => (
+            <p key={i} className="whitespace-pre-line">
+              <Inline text={p} />
+            </p>
           ))}
         </div>
       ) : null}
@@ -42,7 +57,10 @@ export function PageHeader({
   );
 }
 
-/// Renders a stored text block whose paragraphs are separated by blank lines.
+/// Renders a stored text block. Blocks are separated by blank lines. A block
+/// whose lines all start with "- " becomes a bulleted list, a block starting
+/// with "## " becomes a subheading, and anything else is a paragraph. Inline
+/// links and highlights are handled by `Inline`.
 export function Paragraphs({
   text,
   className = "",
@@ -53,9 +71,43 @@ export function Paragraphs({
   if (!text.trim()) return null;
   return (
     <div className={`prose-body ${className}`}>
-      {text.split("\n\n").map((p, i) => (
-        <p key={i}>{p}</p>
-      ))}
+      {splitParagraphs(text).map((block, i) => {
+        const lines = block.split(/\r?\n/).map((l) => l.trim());
+
+        if (lines.every((l) => l.startsWith("- "))) {
+          return (
+            <ul key={i} className="prose-list">
+              {lines.map((l, j) => (
+                <li key={j}>
+                  <Inline text={l.slice(2)} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
+
+        if (lines[0].startsWith("## ")) {
+          const rest = lines.slice(1).join("\n");
+          return (
+            <Fragment key={i}>
+              <h3 className="subheading prose-subheading">
+                <Inline text={lines[0].slice(3)} />
+              </h3>
+              {rest ? (
+                <p className="whitespace-pre-line">
+                  <Inline text={rest} />
+                </p>
+              ) : null}
+            </Fragment>
+          );
+        }
+
+        return (
+          <p key={i} className="whitespace-pre-line">
+            <Inline text={block} />
+          </p>
+        );
+      })}
     </div>
   );
 }

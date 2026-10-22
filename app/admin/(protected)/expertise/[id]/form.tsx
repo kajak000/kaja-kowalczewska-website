@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Area, Check, ErrorText, Field, Submit, Text } from "@/components/admin/fields";
+import { Check, ErrorText, Field, RichArea, Submit, Text } from "@/components/admin/fields";
 import { saveArea, type FormState } from "../actions";
 
 type ExpertiseArea = {
@@ -27,16 +27,16 @@ export function AreaForm({ area }: { area: ExpertiseArea }) {
           <Text name="title" defaultValue={area.title} required />
         </Field>
         <Field label="Hook" hint="Opening line on the homepage card, usually a question.">
-          <Area name="hook" defaultValue={area.hook} rows={2} />
+          <RichArea blocks={false} name="hook" defaultValue={area.hook} rows={2} />
         </Field>
         <Field label="Card summary" hint="Second line on the homepage card.">
-          <Area name="cardSummary" defaultValue={area.cardSummary} rows={3} />
+          <RichArea blocks={false} name="cardSummary" defaultValue={area.cardSummary} rows={3} />
         </Field>
         <Field label="Lead" hint="Short framing paragraph at the top of the section.">
-          <Area name="lead" defaultValue={area.lead} rows={4} />
+          <RichArea blocks={false} name="lead" defaultValue={area.lead} rows={4} />
         </Field>
         <Field label="Full text" hint="Separate paragraphs with a blank line.">
-          <Area name="body" defaultValue={area.body} rows={16} />
+          <RichArea name="body" defaultValue={area.body} rows={16} />
         </Field>
         <Check name="published" label="Visible on the site" defaultChecked={area.published} />
       </section>

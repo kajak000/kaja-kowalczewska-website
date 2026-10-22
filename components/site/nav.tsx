@@ -30,7 +30,7 @@ export function SiteNav({
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`text-[0.9375rem] font-medium transition-colors ${
+              className={`text-body font-medium transition-colors ${
                 active ? "text-teal" : "text-rose hover:text-plum"
               } ${itemClassName}`}
             >

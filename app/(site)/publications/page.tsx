@@ -12,7 +12,7 @@ import {
   pageMetadata,
 } from "@/lib/content";
 import { PUBLICATION_TYPES, label } from "@/lib/constants";
-import { doiUrl, formatBibtex, formatCitation } from "@/lib/citation";
+import { doiUrl, formatCitation } from "@/lib/citation";
 
 export const generateMetadata = () => pageMetadata("publications");
 
@@ -89,21 +89,20 @@ export default async function PublicationsPage({
           key={year}
           className="grid gap-4 border-t border-line py-8 md:grid-cols-[7rem_1fr] md:gap-6 md:py-10"
         >
-          <h2 className="heading self-start text-2xl md:sticky md:top-32">{year}</h2>
+          <h2 className="heading self-start text-3xl md:sticky md:top-32">{year}</h2>
 
           <ol className="space-y-8 md:space-y-10">
             {publications
               .filter((p) => p.year === year)
               .map((publication) => {
                 const cite = formatCitation(publication);
-                const bibtex = formatBibtex(publication);
                 const href = publication.doi
                   ? doiUrl(publication.doi)
                   : publication.url;
 
                 return (
                   <li key={publication.id}>
-                    <h3 className="max-w-3xl text-[1.0625rem] leading-snug text-ink">
+                    <h3 className="max-w-3xl text-body leading-snug text-ink">
                       {href ? (
                         <a
                           href={href}
@@ -121,7 +120,7 @@ export default async function PublicationsPage({
                     <p className="mt-2 text-sm text-ink-muted">{publication.authors}</p>
 
                     {publication.venue ? (
-                      <p className="venue mt-1 text-[0.9375rem]">{publication.venue}</p>
+                      <p className="venue mt-1 text-body">{publication.venue}</p>
                     ) : null}
 
                     <p className="meta mt-3 flex flex-wrap items-center">
@@ -169,7 +168,6 @@ export default async function PublicationsPage({
                         </a>
                       ) : null}
                       <CopyButton text={cite} label="Copy citation" />
-                      <CopyButton text={bibtex} label="BibTeX" />
                     </p>
                   </li>
                 );

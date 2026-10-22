@@ -9,6 +9,7 @@ import {
   pageMetadata,
 } from "@/lib/content";
 import { PROJECT_TYPES, label, yearRange } from "@/lib/constants";
+import { stripMarkup } from "@/components/site/rich-text";
 
 export const generateMetadata = () => pageMetadata("projects");
 
@@ -49,7 +50,7 @@ export default async function ProjectsPage({
                   {project.title}
                 </h2>
                 <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                  {project.summary}
+                  {stripMarkup(project.summary)}
                 </p>
               </Link>
               <p className="meta mt-5 flex flex-wrap items-center">

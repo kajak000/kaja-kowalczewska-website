@@ -11,6 +11,7 @@ import {
   pageMetadata,
 } from "@/lib/content";
 import { yearRange } from "@/lib/constants";
+import { Inline, stripMarkup } from "@/components/site/rich-text";
 
 export const generateMetadata = () => pageMetadata("home");
 
@@ -25,7 +26,12 @@ export default async function HomePage() {
   ]);
 
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
-  const recentPublications = publications.slice(0, 5);
+  // Publications ticked "Featured" in the admin, falling back to the newest
+  // when none are ticked so the section is never empty.
+  const featuredPublications = publications.filter((p) => p.featured);
+  const homePublications = (
+    featuredPublications.length > 0 ? featuredPublications : publications
+  ).slice(0, 5);
   const logos = media.filter((m) => m.featuredLogo).slice(0, 6);
 
   return (
@@ -35,10 +41,10 @@ export default async function HomePage() {
         <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr] md:gap-14 md:py-28">
           <div>
             <p className="eyebrow">{t("hero.eyebrow")}</p>
-            <h1 className="display mt-5 max-w-2xl text-4xl md:text-5xl lg:text-[3.5rem]">
+            <h1 className="display mt-5 max-w-2xl text-4xl md:text-6xl">
               {t("hero.title")}
             </h1>
-            <Paragraphs text={t("hero.intro")} className="mt-6 text-[1.0625rem] md:mt-8" />
+            <Paragraphs text={t("hero.intro")} className="mt-6 text-body md:mt-8" />
             <div className="mt-8 flex flex-wrap gap-3 md:mt-10">
               <Link href="/projects" className="btn btn-primary">
                 Projects
@@ -84,9 +90,9 @@ export default async function HomePage() {
                     {project.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    {project.summary}
+                    {stripMarkup(project.summary)}
                   </p>
-                  <p className="mt-4 text-xs text-ink-faint">
+                  <p className="mt-4 text-sm text-ink-faint">
                     {yearRange(project.yearStart, project.yearEnd)}
                   </p>
                 </Link>
@@ -116,12 +122,12 @@ export default async function HomePage() {
               >
                 <h3 className="subheading text-xl">{area.title}</h3>
                 {area.hook ? (
-                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink">
-                    {area.hook}
+                  <p className="mt-4 text-body leading-relaxed text-ink">
+                    <Inline text={area.hook} />
                   </p>
                 ) : null}
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  {area.cardSummary}
+                  <Inline text={area.cardSummary} />
                 </p>
                 <Link
                   href={`/expertise#${area.slug}`}
@@ -134,7 +140,7 @@ export default async function HomePage() {
           </ul>
           {t("expertise.note") ? (
             <p className="mt-8 max-w-2xl text-sm text-ink-muted md:mt-10">
-              {t("expertise.note")}
+              <Inline text={t("expertise.note")} />
             </p>
           ) : null}
         </div>
@@ -152,11 +158,11 @@ export default async function HomePage() {
           }
         />
         <ul className="mt-2 divide-y divide-line">
-          {recentPublications.map((publication) => (
+          {homePublications.map((publication) => (
             <li key={publication.id} className="grid gap-2 py-7 md:grid-cols-[6rem_1fr]">
               <p className="text-sm text-ink-faint">{publication.year}</p>
               <div>
-                <h3 className="subheading text-lg">{publication.title}</h3>
+                <h3 className="subheading text-xl">{publication.title}</h3>
                 <p className="mt-1.5 text-sm text-ink-faint">{publication.authors}</p>
               </div>
             </li>
@@ -195,7 +201,7 @@ export default async function HomePage() {
             </h2>
             {t("contact.body") ? (
               <p className="mt-4 leading-relaxed text-ink-muted">
-                {t("contact.body")}
+                <Inline text={t("contact.body")} />
               </p>
             ) : null}
           </div>

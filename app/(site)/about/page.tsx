@@ -32,7 +32,7 @@ export default async function AboutPage() {
             if (!heading || !body) return null;
             return (
               <section key={titleKey} className="mt-10 md:mt-14">
-                <h2 className="heading text-2xl">{heading}</h2>
+                <h2 className="heading text-3xl">{heading}</h2>
                 <Paragraphs text={body} className="mt-4" />
               </section>
             );
@@ -52,7 +52,7 @@ export default async function AboutPage() {
               Download CV
             </a>
           ) : (
-            <p className="text-xs text-ink-faint">
+            <p className="text-sm text-ink-faint">
               CV download appears here once a PDF is uploaded in the admin.
             </p>
           )}

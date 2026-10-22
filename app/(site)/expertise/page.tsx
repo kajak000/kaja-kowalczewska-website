@@ -7,6 +7,7 @@ import {
   getPublications,
   pageMetadata,
 } from "@/lib/content";
+import { Inline } from "@/components/site/rich-text";
 
 export const generateMetadata = () => pageMetadata("expertise");
 
@@ -43,8 +44,8 @@ export default async function ExpertisePage() {
                 instead of burying the essay under two link lists. */}
             <div className="md:col-start-1 md:row-start-1">
               <h2 className="heading text-3xl md:text-4xl">{area.title}</h2>
-              <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-muted">
-                {area.lead}
+              <p className="mt-5 text-body leading-relaxed text-ink-muted">
+                <Inline text={area.lead} />
               </p>
             </div>
 
@@ -79,7 +80,7 @@ export default async function ExpertisePage() {
                     {relatedPublications.slice(0, 4).map((publication) => (
                       <li key={publication.id} className="text-sm leading-snug text-ink-muted">
                         {publication.title}
-                        <span className="block text-xs text-ink-faint">
+                        <span className="block text-sm text-ink-faint">
                           {publication.year}
                         </span>
                       </li>

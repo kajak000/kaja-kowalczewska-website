@@ -71,6 +71,10 @@
   --color-line: var(--line);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+  /* The type scale is deliberately short: sm (14), body (17), xl (20), then
+     3xl, 4xl and 6xl for headings. Nothing else is used on the public site. */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
 }
 
 html {
@@ -128,40 +132,38 @@ body {
   /* Small uppercase label above a heading. Deliberately quiet: colour is
      reserved for things that can be clicked. */
   .eyebrow {
-    font-size: 0.625rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint);
   }
 
   .eyebrow-quiet {
-    font-size: 0.625rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint);
   }
 
   /* Section label inside a document-like page, one step below the title. */
   .label-section {
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink);
   }
 
   /* Journal, publisher or host volume. */
   .venue {
-    font-family: var(--font-serif), Georgia, serif;
-    font-style: italic;
     color: var(--ink-muted);
   }
 
   /* Middot separated run of metadata. */
   .meta {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--ink-faint);
   }
 
@@ -178,8 +180,44 @@ body {
     line-height: 1.78;
   }
 
-  .prose-body p + p {
+  .prose-body > * + * {
     margin-top: 1.25em;
+  }
+
+  .prose-body .prose-subheading {
+    margin-top: 2em;
+    font-size: 1.25rem;
+    color: var(--teal);
+  }
+
+  .prose-body .prose-subheading + * {
+    margin-top: 0.5em;
+  }
+
+  .prose-list {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+
+  .prose-list li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose-list li::marker {
+    color: var(--ink-faint);
+  }
+
+  /* A highlight: ink-coloured text under a heavier teal underline that breaks
+     around descenders (g, j, p, q, y) instead of cutting through them. Kept
+     apart from links, which are rose, thin and sit further below the text. */
+  .highlight {
+    background: none;
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--teal);
+    text-decoration-thickness: 0.14em;
+    text-decoration-skip-ink: all;
+    text-underline-offset: 0.12em;
   }
 
   /* Stands in for an image that has not been uploaded yet. */
@@ -191,9 +229,9 @@ body {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--ink-faint);
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
@@ -220,7 +258,7 @@ body {
     border-radius: 999px;
     min-height: 2.375rem;
     padding: 0.4rem 0.95rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--ink-muted);
     background: var(--paper);
     transition: all 150ms ease;
@@ -271,7 +309,7 @@ body {
 
   /* Quiet inline action, used for copy-citation controls. */
   .action {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: var(--ink-faint);
     transition: color 150ms ease;
   }
@@ -284,6 +322,17 @@ body {
   .band-dark {
     background: var(--teal);
     color: var(--on-dark);
+  }
+
+  /* Links and highlights inside the dark footer band. */
+  .band-dark .link-underline {
+    color: var(--on-dark);
+    text-decoration-color: currentColor;
+  }
+
+  .band-dark .highlight {
+    color: var(--on-dark);
+    text-decoration-color: var(--on-dark-muted);
   }
 
   .rule {

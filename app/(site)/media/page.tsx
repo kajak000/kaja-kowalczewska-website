@@ -9,6 +9,7 @@ import {
   pageMetadata,
 } from "@/lib/content";
 import { MEDIA_TYPES, label } from "@/lib/constants";
+import { stripMarkup } from "@/components/site/rich-text";
 
 export const generateMetadata = () => pageMetadata("media");
 
@@ -55,7 +56,7 @@ export default async function MediaPage({
                   label="Image"
                   aspect="aspect-[16/10]"
                 />
-                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-faint">
+                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-faint">
                   {item.outlet ? <span className="text-ink-faint">{item.outlet}</span> : null}
                   <span>
                     {item.date.toLocaleDateString("en-GB", {
@@ -65,12 +66,12 @@ export default async function MediaPage({
                     })}
                   </span>
                 </div>
-                <h2 className="subheading mt-2 text-lg group-hover:text-rose">
+                <h2 className="subheading mt-2 text-xl group-hover:text-rose">
                   {item.title}
                 </h2>
                 {item.description ? (
                   <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                    {item.description}
+                    {stripMarkup(item.description)}
                   </p>
                 ) : null}
                 <p className="meta mt-4 flex flex-wrap items-center">

@@ -1,3 +1,4 @@
+import { RichArea } from "@/components/admin/fields";
 import { AdminHeading } from "@/components/admin/shell";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -63,12 +64,18 @@ export default async function PagesAdminPage({
               <span className="mt-0.5 block text-xs text-neutral-500">{field.help}</span>
             ) : null}
             <div className="mt-1.5">
-              {field.kind === "textarea" ? (
+              {field.kind === "textarea" && field.key.startsWith("meta.") ? (
                 <textarea
                   name={field.key}
                   defaultValue={field.value}
-                  rows={field.key.includes("body") || field.key === "intro" ? 8 : 3}
+                  rows={3}
                   className={`${input} leading-relaxed`}
+                />
+              ) : field.kind === "textarea" ? (
+                <RichArea
+                  name={field.key}
+                  defaultValue={field.value}
+                  rows={field.key.includes("body") || field.key === "intro" ? 8 : 3}
                 />
               ) : (
                 <input name={field.key} defaultValue={field.value} className={input} />

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import {
-  Area,
+  RichArea,
   ErrorText,
   Field,
   Submit,
@@ -55,7 +55,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           <Text name="tagline" defaultValue={settings.tagline} />
         </Field>
         <Field label="Footer text">
-          <Area name="footerText" defaultValue={settings.footerText} rows={3} />
+          <RichArea blocks={false} name="footerText" defaultValue={settings.footerText} rows={3} />
         </Field>
       </section>
 

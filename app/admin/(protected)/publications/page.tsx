@@ -34,6 +34,7 @@ export default async function PublicationsAdminPage() {
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                 <Badge>{label(PUBLICATION_TYPES, publication.type)}</Badge>
                 <Badge>{publication.language}</Badge>
+                {publication.spotlight ? <Badge>Spotlight</Badge> : null}
                 {publication.featured ? <Badge>Featured</Badge> : null}
                 {!publication.published ? <Badge>Draft</Badge> : null}
                 {publication.expertiseAreas.length === 0 ? <Badge>No area</Badge> : null}

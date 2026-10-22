@@ -87,6 +87,13 @@ export const getPublications = cache(() =>
   }),
 );
 
+/// The one publication marked as the spotlight, shown with its cover.
+export const getSpotlightPublication = cache(() =>
+  prisma.publication.findFirst({
+    where: { published: true, spotlight: true },
+  }),
+);
+
 export const getMediaItems = cache(() =>
   prisma.mediaItem.findMany({
     where: { published: true },

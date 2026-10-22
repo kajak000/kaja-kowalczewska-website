@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Check, ErrorText, Field, RichArea, Submit, Text } from "@/components/admin/fields";
+import { Check, ErrorText, Field, RichArea, Submit, Text, Upload } from "@/components/admin/fields";
 import { saveArea, type FormState } from "../actions";
 
 type ExpertiseArea = {
@@ -11,6 +11,8 @@ type ExpertiseArea = {
   cardSummary: string;
   lead: string;
   body: string;
+  imagePath: string | null;
+  imageAlt: string | null;
   published: boolean;
 };
 
@@ -39,6 +41,20 @@ export function AreaForm({ area }: { area: ExpertiseArea }) {
           <RichArea name="body" defaultValue={area.body} rows={16} />
         </Field>
         <Check name="published" label="Visible on the site" defaultChecked={area.published} />
+      </section>
+
+      <section className="space-y-4 border border-neutral-200 bg-white p-6">
+        <h2 className="text-sm font-medium">Graphic</h2>
+        <Upload
+          name="image"
+          current={area.imagePath}
+          accept="image/png,image/jpeg,image/webp,image/svg+xml"
+          label="Graphic"
+          hint="Shown on the homepage card and next to the section title. A square graphic on a white or transparent background works best."
+        />
+        <Field label="Image description" hint="Read aloud by screen readers.">
+          <Text name="imageAlt" defaultValue={area.imageAlt ?? ""} />
+        </Field>
       </section>
 
       <Submit />

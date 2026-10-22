@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExpertiseGraphic } from "@/components/site/expertise-graphic";
 import { PageHeader, Paragraphs } from "@/components/site/section";
 import {
   getExpertiseAreas,
@@ -43,6 +44,11 @@ export default async function ExpertisePage() {
                 stacked phone reads title, essay, then the related lists,
                 instead of burying the essay under two link lists. */}
             <div className="md:col-start-1 md:row-start-1">
+              <ExpertiseGraphic
+                src={area.imagePath}
+                alt={area.imageAlt}
+                className="mb-6 size-32 md:size-40"
+              />
               <h2 className="heading text-3xl md:text-4xl">{area.title}</h2>
               <p className="mt-5 text-body leading-relaxed text-ink-muted">
                 <Inline text={area.lead} />

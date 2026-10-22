@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AreaFilter } from "@/components/site/area-filter";
+import { BookSpotlight } from "@/components/site/book-spotlight";
 import { CopyButton } from "@/components/site/copy-button";
 import { PageHeader, Paragraphs } from "@/components/site/section";
 import { TypeFilter } from "@/components/site/type-filter";
@@ -9,6 +10,7 @@ import {
   getPageContent,
   getPublications,
   getSettings,
+  getSpotlightPublication,
   pageMetadata,
 } from "@/lib/content";
 import { PUBLICATION_TYPES, label } from "@/lib/constants";
@@ -22,11 +24,12 @@ export default async function PublicationsPage({
   searchParams: Promise<{ area?: string; type?: string }>;
 }) {
   const { area, type } = await searchParams;
-  const [t, settings, areas, all] = await Promise.all([
+  const [t, settings, areas, all, spotlight] = await Promise.all([
     getPageContent("publications"),
     getSettings(),
     getExpertiseAreas(),
     getPublications(),
+    getSpotlightPublication(),
   ]);
 
   const publications = all.filter((p) => {
@@ -67,6 +70,13 @@ export default async function PublicationsPage({
             </a>
           ) : null}
         </p>
+      ) : null}
+
+      {/* Pinned above the filters, and only on the unfiltered list. */}
+      {spotlight && !area && !type ? (
+        <div className="mt-8 rounded-lg border border-line bg-tint px-6 py-8 md:px-10 md:py-10">
+          <BookSpotlight book={spotlight} eyebrow="Featured book" />
+        </div>
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6 md:gap-6 md:py-8">

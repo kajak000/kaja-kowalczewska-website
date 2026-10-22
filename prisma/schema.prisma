@@ -54,6 +54,9 @@ model ExpertiseArea {
   lead        String
   /// Full essay.
   body        String
+  /// Square graphic shown on the homepage card and beside the section title.
+  imagePath   String?
+  imageAlt    String?
   order       Int     @default(0)
   published   Boolean @default(true)
 
@@ -141,6 +144,13 @@ model Publication {
   url        String?
   openAccess Boolean @default(false)
   abstract   String?
+
+  /// Cover image, used when the entry is the spotlight book.
+  coverPath String?
+  coverAlt  String?
+  /// At most one entry is the spotlight: shown with its cover on the homepage
+  /// and pinned at the top of the publications page. The abstract is its blurb.
+  spotlight Boolean @default(false)
 
   featured  Boolean @default(false)
   order     Int     @default(0)

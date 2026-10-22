@@ -296,7 +296,7 @@ export function Upload({
           >
             Current file
           </a>
-          <Check name={`${name}Remove`} value="1" label="Remove" />
+          <Check name={`${name}Remove`} label="Remove" />
         </div>
       ) : null}
       <input

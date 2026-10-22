@@ -8,9 +8,11 @@ import {
   RelationChecks,
   ErrorText,
   Field,
+  RichArea,
   Select,
   Submit,
   Text,
+  Upload,
 } from "@/components/admin/fields";
 import { LANGUAGES, PUBLICATION_TYPES } from "@/lib/constants";
 import { savePublication, deletePublication, type FormState } from "../actions";
@@ -27,6 +29,9 @@ type Publication = {
   url: string | null;
   openAccess: boolean;
   abstract: string | null;
+  coverPath: string | null;
+  coverAlt: string | null;
+  spotlight: boolean;
   featured: boolean;
   published: boolean;
   expertiseAreas: { id: string }[];
@@ -110,8 +115,25 @@ export function PublicationForm({
           label="Open access"
           defaultChecked={publication?.openAccess ?? false}
         />
-        <Field label="Abstract" hint="Optional. Not shown on the site yet.">
-          <Area name="abstract" defaultValue={publication?.abstract ?? ""} rows={5} />
+        <Field
+          label="Abstract or short description"
+          hint="Shown beside the cover when this is the spotlight book. Otherwise not shown on the site."
+        >
+          <RichArea blocks={false} name="abstract" defaultValue={publication?.abstract ?? ""} rows={5} />
+        </Field>
+      </section>
+
+      <section className="space-y-4 border border-neutral-200 bg-white p-6">
+        <h2 className="text-sm font-medium">Cover</h2>
+        <Upload
+          name="cover"
+          current={publication?.coverPath}
+          accept="image/png,image/jpeg,image/webp,image/svg+xml"
+          label="Cover image"
+          hint="Only used when this is the spotlight book."
+        />
+        <Field label="Cover description" hint="Read aloud by screen readers.">
+          <Text name="coverAlt" defaultValue={publication?.coverAlt ?? ""} />
         </Field>
       </section>
 
@@ -121,6 +143,11 @@ export function PublicationForm({
           name="published"
           label="Published on the site"
           defaultChecked={publication?.published ?? true}
+        />
+        <Check
+          name="spotlight"
+          label="Spotlight book: show with its cover on the homepage and at the top of Publications (only one)"
+          defaultChecked={publication?.spotlight ?? false}
         />
         <Check
           name="featured"

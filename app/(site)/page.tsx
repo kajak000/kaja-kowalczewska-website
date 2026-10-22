@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BookSpotlight } from "@/components/site/book-spotlight";
+import { ExpertiseGraphic } from "@/components/site/expertise-graphic";
 import { Placeholder } from "@/components/site/placeholder";
 import { Paragraphs, SectionHeading } from "@/components/site/section";
 import {
@@ -8,6 +10,7 @@ import {
   getProjects,
   getPublications,
   getSettings,
+  getSpotlightPublication,
   pageMetadata,
 } from "@/lib/content";
 import { yearRange } from "@/lib/constants";
@@ -16,13 +19,14 @@ import { Inline, stripMarkup } from "@/components/site/rich-text";
 export const generateMetadata = () => pageMetadata("home");
 
 export default async function HomePage() {
-  const [t, settings, areas, projects, publications, media] = await Promise.all([
+  const [t, settings, areas, projects, publications, media, spotlight] = await Promise.all([
     getPageContent("home"),
     getSettings(),
     getExpertiseAreas(),
     getProjects(),
     getPublications(),
     getMediaItems(),
+    getSpotlightPublication(),
   ]);
 
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
@@ -120,6 +124,11 @@ export default async function HomePage() {
                 key={area.id}
                 className={`flex flex-col ${index > 0 ? "md:pl-10" : ""}`}
               >
+                <ExpertiseGraphic
+                  src={area.imagePath}
+                  alt={area.imageAlt}
+                  className="mb-5 size-28 md:size-32"
+                />
                 <h3 className="subheading text-xl">{area.title}</h3>
                 {area.hook ? (
                   <p className="mt-4 text-body leading-relaxed text-ink">
@@ -169,6 +178,16 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+
+      {/* The spotlight book, shown with its cover. Hidden until one is chosen
+          in the admin. */}
+      {spotlight ? (
+        <section className="border-y border-line bg-tint">
+          <div className="container-page py-14 md:py-20">
+            <BookSpotlight book={spotlight} />
+          </div>
+        </section>
+      ) : null}
 
       {/* Press strip, hidden until an outlet logo is marked featured. */}
       {logos.length > 0 ? (

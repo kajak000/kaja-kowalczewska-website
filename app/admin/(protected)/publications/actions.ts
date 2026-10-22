@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidateSite } from "@/lib/revalidate";
+import { resolveUpload } from "@/lib/storage";
 
 export type FormState = { error?: string };
 
@@ -39,6 +40,27 @@ export async function savePublication(
     }
   }
 
+  const existing = id
+    ? await prisma.publication.findUnique({ where: { id } })
+    : null;
+
+  const cover = await resolveUpload(
+    formData.get("cover") as File | null,
+    existing?.coverPath ?? null,
+    formData.get("coverRemove") === "on",
+    "image",
+  );
+  if ("error" in cover) return { error: cover.error };
+
+  // Only one entry can be the spotlight, so choosing this one clears the rest.
+  const spotlight = formData.get("spotlight") === "on";
+  if (spotlight) {
+    await prisma.publication.updateMany({
+      where: { spotlight: true, ...(id ? { id: { not: id } } : {}) },
+      data: { spotlight: false },
+    });
+  }
+
   const areaIds = formData.getAll("areaIds").map(String);
   const projectIds = formData.getAll("projectIds").map(String);
 
@@ -53,6 +75,9 @@ export async function savePublication(
     url: opt(formData, "url"),
     openAccess: formData.get("openAccess") === "on",
     abstract: opt(formData, "abstract"),
+    coverPath: cover.value,
+    coverAlt: opt(formData, "coverAlt"),
+    spotlight,
     featured,
     published: formData.get("published") === "on",
   };

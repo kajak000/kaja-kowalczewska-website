@@ -71,6 +71,9 @@ Narrative, each optional and hidden when empty:
 
 `outputs` is one selected output per line, rendered as a list.
 
+`team` is one line of text; a name can be linked to a personal page with
+`[Name](https://…)`.
+
 Grant metadata, each optional and hidden when empty:
 `funder, programme, referenceNumber, hostInstitution, secondment,
 projectLead, totalBudget`

@@ -131,8 +131,11 @@ export function ProjectForm({
         <Field label="My role">
           <RichArea name="role" defaultValue={project?.role ?? ""} rows={5} />
         </Field>
-        <Field label="Team">
-          <Text name="team" defaultValue={project?.team ?? ""} />
+        <Field
+          label="Team"
+          hint="Select a person's name and press Link to point to their personal page."
+        >
+          <RichArea blocks={false} name="team" defaultValue={project?.team ?? ""} rows={3} />
         </Field>
         <Field label="Selected outputs" hint="One output per line. Each line becomes a row on the project page.">
           <RichArea blocks={false} name="outputs" defaultValue={project?.outputs ?? ""} rows={8} />

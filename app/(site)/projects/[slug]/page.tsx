@@ -77,7 +77,9 @@ export default async function ProjectPage({
           {project.team ? (
             <section className="mt-10 md:mt-14">
               <h2 className="label-section">Team</h2>
-              <p className="prose-body mt-4">{project.team}</p>
+              <p className="prose-body mt-4">
+                <Inline text={project.team} />
+              </p>
             </section>
           ) : null}
 

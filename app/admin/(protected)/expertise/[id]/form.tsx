@@ -28,7 +28,7 @@ export function AreaForm({ area }: { area: ExpertiseArea }) {
         <Field label="Title">
           <Text name="title" defaultValue={area.title} required />
         </Field>
-        <Field label="Hook" hint="Opening line on the homepage card, usually a question.">
+        <Field label="Hook" hint="Opening line, usually a question. Shown on the homepage card and under the title on the Expertise page.">
           <RichArea blocks={false} name="hook" defaultValue={area.hook} rows={2} />
         </Field>
         <Field label="Card summary" hint="Second line on the homepage card.">
@@ -50,7 +50,7 @@ export function AreaForm({ area }: { area: ExpertiseArea }) {
           current={area.imagePath}
           accept="image/png,image/jpeg,image/webp,image/svg+xml"
           label="Graphic"
-          hint="Shown on the homepage card and next to the section title. A square graphic on a white or transparent background works best."
+          hint="Shown on the homepage card and next to the section title. Until one is uploaded, the site uses its own built-in graphic for this area. A square graphic on a white or transparent background works best."
         />
         <Field label="Image description" hint="Read aloud by screen readers.">
           <Text name="imageAlt" defaultValue={area.imageAlt ?? ""} />

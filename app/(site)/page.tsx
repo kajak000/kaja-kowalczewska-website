@@ -130,6 +130,7 @@ export default async function HomePage() {
                 <ExpertiseGraphic
                   src={area.imagePath}
                   alt={area.imageAlt}
+                  slug={area.slug}
                   className="mb-5 size-28 md:size-32"
                 />
                 <h3 className="subheading text-xl">{area.title}</h3>

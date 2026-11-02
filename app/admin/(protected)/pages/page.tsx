@@ -15,6 +15,10 @@ const TITLES: Record<string, string> = {
   contact: "Contact",
 };
 
+/// Short fields drawn as a single run of text, where paragraphs, lists and
+/// subheadings do not apply. Every other textarea on these pages supports them.
+const INLINE_ONLY = new Set(["home:expertise.note", "home:contact.body"]);
+
 export default async function PagesAdminPage({
   searchParams,
 }: {
@@ -73,6 +77,7 @@ export default async function PagesAdminPage({
                 />
               ) : field.kind === "textarea" ? (
                 <RichArea
+                  blocks={!INLINE_ONLY.has(`${page}:${field.key}`)}
                   name={field.key}
                   defaultValue={field.value}
                   rows={field.key.includes("body") || field.key === "intro" ? 8 : 3}

@@ -11,6 +11,7 @@ const SECTIONS = [
   { href: "/admin/positions", label: "Positions" },
   { href: "/admin/pages", label: "Page text" },
   { href: "/admin/settings", label: "Settings" },
+  { href: "/admin/guide", label: "Formatting guide" },
 ];
 
 export default async function AdminLayout({

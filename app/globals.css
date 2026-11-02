@@ -207,17 +207,19 @@ body {
     color: var(--ink-faint);
   }
 
-  /* A highlight: ink-coloured text under a heavier teal underline that breaks
-     around descenders (g, j, p, q, y) instead of cutting through them. Kept
-     apart from links, which are rose, thin and sit further below the text. */
+  /* A highlight: ink-coloured text over a thin dashed teal underline. The
+     dashes run straight through descenders (g, j, p, q, y) rather than
+     breaking around them, so the line reads as one even rule. Kept apart from
+     links, which are rose and solid. */
   .highlight {
     background: none;
     color: var(--ink);
     text-decoration-line: underline;
+    text-decoration-style: dashed;
     text-decoration-color: var(--teal);
-    text-decoration-thickness: 0.14em;
-    text-decoration-skip-ink: all;
-    text-underline-offset: 0.12em;
+    text-decoration-thickness: 0.08em;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.2em;
   }
 
   /* Stands in for an image that has not been uploaded yet. */

@@ -42,7 +42,9 @@ export default async function MediaAdminPage() {
                   <Badge>{label(MEDIA_TYPES, item.type)}</Badge>
                   {!item.imagePath ? <Badge>No image</Badge> : null}
                   {!item.url ? <Badge>No link</Badge> : null}
-                  {item.featuredLogo ? <Badge>Homepage logo</Badge> : null}
+                  {item.featuredLogo ? (
+                    <Badge>{item.outletLogoPath ? "Homepage logo" : "Homepage logo: no file yet"}</Badge>
+                  ) : null}
                   {!item.published ? <Badge>Draft</Badge> : null}
                 </div>
               </div>

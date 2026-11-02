@@ -33,9 +33,35 @@ export function Area(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea {...props} className={`${inputClass} min-h-28 leading-relaxed`} />;
 }
 
-/// Textarea for text that is shown on the public site, with buttons for the two
-/// marks the site understands: links and highlights. The buttons wrap whatever
-/// is selected, so nobody has to remember the symbols.
+/// Turns the selection, or the line the cursor is on, into a "## " subheading.
+/// A subheading only counts at the start of a block, so a blank line is added
+/// before it and a line break after it when they are missing. Used on a line
+/// that is already a subheading, it turns it back into plain text.
+export function subheadingEdit(value: string, start: number, end: number) {
+  if (start === end) {
+    start = value.lastIndexOf("\n", start - 1) + 1;
+    const lineEnd = value.indexOf("\n", end);
+    end = lineEnd === -1 ? value.length : lineEnd;
+  }
+  // Take in the spaces either side so the heading does not carry them.
+  while (start > 0 && value[start - 1] === " ") start--;
+  while (end < value.length && value[end] === " ") end++;
+
+  const selected = value.slice(start, end).replace(/\s+/g, " ").trim();
+  if (selected.startsWith("## ")) return { text: selected.slice(3), start, end };
+
+  const before = value.slice(0, start);
+  const after = value.slice(end);
+  const lead =
+    before === "" || /\n[ \t]*\n$/.test(before) ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+  const tail = after === "" || after.startsWith("\n") ? "" : "\n";
+  return { text: `${lead}## ${selected || "Subheading"}${tail}`, start, end };
+}
+
+/// Textarea for text that is shown on the public site, with buttons for the
+/// marks the site understands: links, highlights and, in longer text,
+/// subheadings. The buttons wrap whatever is selected, so nobody has to
+/// remember the symbols.
 export function RichArea({
   blocks = true,
   ...props
@@ -56,6 +82,14 @@ export function RichArea({
     el.focus();
   }
 
+  function subheading() {
+    const el = ref.current;
+    if (!el) return;
+    const edit = subheadingEdit(el.value, el.selectionStart, el.selectionEnd);
+    el.setRangeText(edit.text, edit.start, edit.end, "end");
+    el.focus();
+  }
+
   const button =
     "border border-neutral-300 bg-white px-2.5 py-1 text-xs text-neutral-800 hover:bg-neutral-50";
 
@@ -72,11 +106,19 @@ export function RichArea({
         <button type="button" className={button} onClick={() => wrap("==", "==", "highlighted text")}>
           Highlight
         </button>
+        {blocks ? (
+          <button type="button" className={button} onClick={subheading}>
+            Subheading
+          </button>
+        ) : null}
         <span className="text-xs text-neutral-500">
           Select some text first, then press a button.
           {blocks
-            ? " Press Enter twice for a new paragraph. Start a line with “- ” for a bullet or “## ” for a subheading."
-            : ""}
+            ? " Press Enter twice for a new paragraph. Start a line with “- ” for a bullet."
+            : ""}{" "}
+          <a href="/admin/guide" target="_blank" className="underline">
+            Formatting guide
+          </a>
         </span>
       </div>
       <textarea

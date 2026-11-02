@@ -44,15 +44,7 @@ export function PageHeader({
     <header className="border-b border-line pb-10 pt-10 md:pb-14 md:pt-24">
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h1 className="display mt-4 max-w-4xl text-4xl md:text-6xl">{title}</h1>
-      {intro ? (
-        <div className="prose-body mt-6 text-body md:mt-8">
-          {splitParagraphs(intro).map((p, i) => (
-            <p key={i} className="whitespace-pre-line">
-              <Inline text={p} />
-            </p>
-          ))}
-        </div>
-      ) : null}
+      {intro ? <Paragraphs text={intro} className="mt-6 text-body md:mt-8" /> : null}
     </header>
   );
 }

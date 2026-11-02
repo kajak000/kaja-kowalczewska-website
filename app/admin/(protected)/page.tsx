@@ -106,6 +106,13 @@ export default async function DashboardPage() {
             <li>Add a CV in Settings to turn on the download button on the About page.</li>
             <li>Add media entries to make the Media page appear in the navigation.</li>
             <li>Change the password in Settings.</li>
+            <li>
+              Links, highlights, subheadings and lists are explained in the{" "}
+              <Link href="/admin/guide" className="underline">
+                Formatting guide
+              </Link>
+              .
+            </li>
           </ul>
         </Card>
       </div>

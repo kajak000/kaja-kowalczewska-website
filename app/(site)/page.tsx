@@ -36,7 +36,9 @@ export default async function HomePage() {
   const homePublications = (
     featuredPublications.length > 0 ? featuredPublications : publications
   ).slice(0, 5);
-  const logos = media.filter((m) => m.featuredLogo).slice(0, 6);
+  // Every ticked logo is shown, with no cap. An entry ticked before its logo
+  // file is uploaded is left out rather than shown as a grey box.
+  const logos = media.filter((m) => m.featuredLogo && m.outletLogoPath);
 
   return (
     <>
@@ -190,20 +192,23 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* Press strip, hidden until an outlet logo is marked featured. */}
+      {/* Press strip, hidden until an outlet logo is marked featured. From the
+          medium breakpoint every logo shares one row, each shrinking a little
+          as more are added. On a phone they wrap, centred, so an odd one out
+          sits in the middle rather than alone on the left. Multiply blends a
+          logo's white background into the tint. */}
       {logos.length > 0 ? (
         <section className="border-y border-line bg-tint">
           <div className="container-page py-10 md:py-14">
             <p className="eyebrow">{t("media.title", "Featured in")}</p>
-            <ul className="mt-8 grid grid-cols-2 gap-8 md:grid-cols-5">
+            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 md:flex-nowrap md:justify-between md:gap-x-10">
               {logos.map((item) => (
-                <li key={item.id}>
-                  <Placeholder
-                    src={item.outletLogoPath}
-                    alt={item.outlet}
-                    label="Logo"
-                    aspect="aspect-[3/1]"
-                    fit="contain"
+                <li key={item.id} className="w-[40%] sm:w-[27%] md:w-auto md:min-w-0 md:flex-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.outletLogoPath!}
+                    alt={item.outlet ?? item.title}
+                    className="mx-auto h-12 w-full object-contain mix-blend-multiply md:h-14"
                   />
                 </li>
               ))}

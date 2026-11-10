@@ -16,6 +16,7 @@ export default async function AboutPage() {
     ["awards.title", "awards.body"],
     ["teaching.title", "teaching.body"],
     ["collaborations.title", "collaborations.body"],
+    ["personal.title", "personal.body"],
   ] as const;
 
   return (

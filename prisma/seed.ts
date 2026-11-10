@@ -522,6 +522,8 @@ const PAGE_CONTENT: Field[] = [
   { page: "about", key: "teaching.body", label: "Teaching body", kind: "textarea", value: "I have teaching and training experience in international humanitarian law, international criminal law, and EU law. This includes lecturing within a Jean Monnet Module on fundamental rights at the University of the National Education Commission in Kraków, as well as long-standing involvement as a lecturer at the Polish School of International Humanitarian Law organised by the Polish Red Cross. I also contribute to specialised trainings and international summer schools addressed to students, practitioners, and civil society actors." },
   { page: "about", key: "collaborations.title", label: "Collaborations heading", value: "Collaborations" },
   { page: "about", key: "collaborations.body", label: "Collaborations body", kind: "textarea", value: "I collaborate with academic institutions, public bodies, civil society organisations, and international actors on research projects and analytical work aligned with fundamental rights, democratic governance, and the protection of human beings and the environment." },
+  { page: "about", key: "personal.title", label: "Personal heading", value: "Beyond footnotes and deadlines" },
+  { page: "about", key: "personal.body", label: "Personal body", kind: "textarea", value: "" },
 
   // Contact
   { page: "contact", key: "meta.title", label: "Browser title", value: "Contact | dr Kaja Kowalczewska" },

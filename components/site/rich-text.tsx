@@ -41,6 +41,12 @@ export function Inline({ text }: { text: string }) {
         nodes.push(whole);
       } else {
         const external = !safe.startsWith("/");
+        // Spaces selected along with the words, as in "[my playlist ](…)",
+        // are kept but moved outside the link, so the underline stops at the
+        // last letter and the next word is not run into it.
+        const before = label.match(/^\s*/)![0];
+        const after = label.match(/\s*$/)![0];
+        if (before) nodes.push(before);
         nodes.push(
           <a
             key={start}
@@ -48,9 +54,10 @@ export function Inline({ text }: { text: string }) {
             className="link-underline"
             {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
-            {label}
+            {label.trim()}
           </a>,
         );
+        if (after) nodes.push(after);
       }
     }
     last = start + whole.length;

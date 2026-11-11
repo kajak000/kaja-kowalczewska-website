@@ -161,15 +161,33 @@ body {
     color: var(--ink-muted);
   }
 
-  /* Middot separated run of metadata. */
+  /* Middot separated run of metadata, laid out as a wrapping row. Every item
+     carries its dot in its own left padding. The row is pulled left by that
+     width and clip-path hides the strip, so the first item's dot, and the dot
+     that would otherwise start a wrapped line, are cut away: every line starts
+     flush left instead of indented behind a stray dot. The negative insets
+     leave room for focus rings above, below and to the right. */
   .meta {
+    --meta-sep: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: calc(-1 * var(--meta-sep));
+    clip-path: inset(-0.5rem -0.5rem -0.5rem var(--meta-sep));
     font-size: 0.875rem;
     color: var(--ink-faint);
   }
 
-  .meta > * + *::before {
+  .meta > * {
+    padding-left: var(--meta-sep);
+  }
+
+  .meta > *::before {
     content: "·";
-    margin-inline: 0.5rem;
+    display: inline-block;
+    width: var(--meta-sep);
+    margin-left: calc(-1 * var(--meta-sep));
+    text-align: center;
     color: var(--line);
   }
 

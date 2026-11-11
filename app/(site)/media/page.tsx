@@ -47,9 +47,9 @@ export default async function MediaPage({
         <ul className="grid gap-10 py-10 md:grid-cols-2 md:gap-12 md:py-14 lg:grid-cols-3">
           {items.map((item) => (
             // The whole card opens the piece: the title link is stretched over
-            // the card with an ::after. The tags sit above that layer, so an
-            // area filters this page and a project opens its own page instead
-            // of every click going out to the source.
+            // the card with an ::after. The tag links take their own clicks, so
+            // an area filters this page and a project opens its own page
+            // instead of every click going out to the source.
             <li key={item.id} className="group relative">
               <Placeholder
                 src={item.imagePath}
@@ -87,13 +87,16 @@ export default async function MediaPage({
                   {stripMarkup(item.description)}
                 </p>
               ) : null}
-              <p className="meta mt-4 flex flex-wrap items-center">
+              {/* The row of tags sits above the card's link layer. Clicks pass
+                  through it, so the type and the gaps still open the piece,
+                  except on the tag links themselves. */}
+              <p className="meta pointer-events-none mt-4">
                 <span>{label(MEDIA_TYPES, item.type)}</span>
                 {item.expertiseAreas.map((a) => (
                   <Link
                     key={a.id}
                     href={`/media?area=${a.slug}`}
-                    className="relative z-10 transition-colors hover:text-rose"
+                    className="pointer-events-auto transition-colors hover:text-rose"
                   >
                     {a.title}
                   </Link>
@@ -102,7 +105,7 @@ export default async function MediaPage({
                   <Link
                     key={project.id}
                     href={`/projects/${project.slug}`}
-                    className="relative z-10 transition-colors hover:text-rose"
+                    className="pointer-events-auto transition-colors hover:text-rose"
                   >
                     {project.acronym}
                   </Link>

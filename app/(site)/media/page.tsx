@@ -45,82 +45,77 @@ export default async function MediaPage({
         </p>
       ) : (
         <ul className="grid gap-10 py-10 md:grid-cols-2 md:gap-12 md:py-14 lg:grid-cols-3">
-          {items.map((item) => {
-            // The whole card is the link when there is one, since every entry
-            // is a pointer to a piece published somewhere else.
-            const body = (
-              <>
-                <Placeholder
-                  src={item.imagePath}
-                  alt={item.imageAlt}
-                  label="Image"
-                  aspect="aspect-[16/10]"
-                  fit="contain"
-                />
-                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-faint">
-                  {item.outlet ? <span className="text-ink-faint">{item.outlet}</span> : null}
-                  <span>
-                    {item.date.toLocaleDateString("en-GB", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </span>
-                </div>
-                <h2 className="subheading mt-2 text-xl group-hover:text-rose">
-                  {item.title}
-                </h2>
-                {item.description ? (
-                  <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                    {stripMarkup(item.description)}
-                  </p>
-                ) : null}
-                <p className="meta mt-4 flex flex-wrap items-center">
-                  <span>{label(MEDIA_TYPES, item.type)}</span>
-                  {item.expertiseAreas.map((a) => (
-                    <span key={a.id}>{a.title}</span>
-                  ))}
-                  {item.projects.map((project) =>
-                    // A link cannot sit inside the card's own link, so the
-                    // project name is plain text whenever the card links out.
-                    item.url ? (
-                      <span key={project.id}>{project.acronym}</span>
-                    ) : (
-                      <Link
-                        key={project.id}
-                        href={`/projects/${project.slug}`}
-                        className="transition-colors hover:text-rose"
-                      >
-                        {project.acronym}
-                      </Link>
-                    ),
-                  )}
-                </p>
-                {item.url ? (
-                  <span className="mt-4 inline-block text-sm link-underline">
-                    Read the piece
-                  </span>
-                ) : null}
-              </>
-            );
-
-            return (
-              <li key={item.id}>
+          {items.map((item) => (
+            // The whole card opens the piece: the title link is stretched over
+            // the card with an ::after. The tags sit above that layer, so an
+            // area filters this page and a project opens its own page instead
+            // of every click going out to the source.
+            <li key={item.id} className="group relative">
+              <Placeholder
+                src={item.imagePath}
+                alt={item.imageAlt}
+                label="Image"
+                aspect="aspect-[16/10]"
+                fit="contain"
+              />
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-faint">
+                {item.outlet ? <span className="text-ink-faint">{item.outlet}</span> : null}
+                <span>
+                  {item.date.toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </span>
+              </div>
+              <h2 className="subheading mt-2 text-xl group-hover:text-rose">
                 {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group block"
+                    className="after:absolute after:inset-0 after:content-['']"
                   >
-                    {body}
+                    {item.title}
                   </a>
                 ) : (
-                  <div>{body}</div>
+                  item.title
                 )}
-              </li>
-            );
-          })}
+              </h2>
+              {item.description ? (
+                <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                  {stripMarkup(item.description)}
+                </p>
+              ) : null}
+              <p className="meta mt-4 flex flex-wrap items-center">
+                <span>{label(MEDIA_TYPES, item.type)}</span>
+                {item.expertiseAreas.map((a) => (
+                  <Link
+                    key={a.id}
+                    href={`/media?area=${a.slug}`}
+                    className="relative z-10 transition-colors hover:text-rose"
+                  >
+                    {a.title}
+                  </Link>
+                ))}
+                {item.projects.map((project) => (
+                  <Link
+                    key={project.id}
+                    href={`/projects/${project.slug}`}
+                    className="relative z-10 transition-colors hover:text-rose"
+                  >
+                    {project.acronym}
+                  </Link>
+                ))}
+              </p>
+              {item.url ? (
+                // The card itself is the link; this only says so.
+                <span aria-hidden="true" className="mt-4 inline-block text-sm link-underline">
+                  Read the piece
+                </span>
+              ) : null}
+            </li>
+          ))}
         </ul>
       )}
     </div>

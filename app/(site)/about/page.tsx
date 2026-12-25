@@ -10,6 +10,11 @@ export default async function AboutPage() {
     getSettings(),
   ]);
 
+  // The homepage photo stands in until About has one of its own.
+  const photo = settings.aboutPortraitPath
+    ? { src: settings.aboutPortraitPath, alt: settings.aboutPortraitAlt }
+    : { src: settings.portraitPath, alt: settings.portraitAlt };
+
   const sections = [
     ["applied.title", "applied.body"],
     ["education.title", "education.body"],
@@ -42,8 +47,8 @@ export default async function AboutPage() {
 
         <aside className="order-first space-y-6 md:order-none md:space-y-8">
           <Placeholder
-            src={settings.portraitPath}
-            alt={settings.portraitAlt}
+            src={photo.src}
+            alt={photo.alt}
             label="Portrait"
             aspect="aspect-[3/4]"
             className="max-w-56 md:max-w-none"

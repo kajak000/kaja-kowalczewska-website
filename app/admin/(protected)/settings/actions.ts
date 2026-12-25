@@ -26,14 +26,6 @@ export async function saveSettings(
   );
   if ("error" in cv) return { error: cv.error };
 
-  const portrait = await resolveUpload(
-    formData.get("portrait") as File | null,
-    existing?.portraitPath ?? null,
-    formData.get("portraitRemove") === "on",
-    "image",
-  );
-  if ("error" in portrait) return { error: portrait.error };
-
   const data = {
     displayName: str(formData, "displayName"),
     tagline: str(formData, "tagline"),
@@ -44,8 +36,6 @@ export async function saveSettings(
     workingLanguages: str(formData, "workingLanguages"),
     footerText: str(formData, "footerText"),
     cvPath: cv.value,
-    portraitPath: portrait.value,
-    portraitAlt: opt(formData, "portraitAlt"),
   };
 
   await prisma.siteSettings.upsert({

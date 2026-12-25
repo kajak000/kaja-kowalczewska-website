@@ -25,8 +25,6 @@ type Settings = {
   workingLanguages: string;
   footerText: string;
   cvPath: string | null;
-  portraitPath: string | null;
-  portraitAlt: string | null;
 };
 
 function Notice({ message }: { message?: string }) {
@@ -82,20 +80,6 @@ export function SettingsForm({ settings }: { settings: Settings }) {
             <Text name="linkedInUrl" type="url" defaultValue={settings.linkedInUrl ?? ""} />
           </Field>
         </div>
-      </section>
-
-      <section className="space-y-4 border border-neutral-200 bg-white p-6">
-        <h2 className="text-sm font-medium">Portrait</h2>
-        <Upload
-          name="portrait"
-          current={settings.portraitPath}
-          accept="image/png,image/jpeg,image/webp"
-          label="Portrait photo"
-          hint="Shown on the homepage and beside the About text. Large photos are resized automatically."
-        />
-        <Field label="Photo description" hint="Read aloud by screen readers.">
-          <Text name="portraitAlt" defaultValue={settings.portraitAlt ?? ""} />
-        </Field>
       </section>
 
       <section className="space-y-4 border border-neutral-200 bg-white p-6">

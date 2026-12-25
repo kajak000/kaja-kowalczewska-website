@@ -249,9 +249,14 @@ model SiteSettings {
   linkedInUrl      String?
   /// Comma separated, in display order.
   workingLanguages String  @default("English, Polish, French")
-  /// Shown on the homepage and beside the About text.
+  /// Homepage photo, also used on About until that page has its own.
   portraitPath     String?
   portraitAlt      String?
+  aboutPortraitPath   String?
+  aboutPortraitAlt    String?
+  /// The Contact page shows no photo until this is set.
+  contactPortraitPath String?
+  contactPortraitAlt  String?
   cvPath           String?
   footerText       String  @default("")
 

@@ -176,7 +176,8 @@ Screens:
 6. **Expertise** — edit the three areas
 7. **Positions** — add, edit, reorder, remove
 8. **Pages** — prose and SEO fields, grouped by page
-9. **Settings** — contact details, links, CV upload
+9. **Photos** — a separate photo for Home, About and Contact
+10. **Settings** — contact details, links, CV upload
 
 Rules:
 

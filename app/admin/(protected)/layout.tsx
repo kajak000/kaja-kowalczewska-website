@@ -10,6 +10,7 @@ const SECTIONS = [
   { href: "/admin/expertise", label: "Expertise" },
   { href: "/admin/positions", label: "Positions" },
   { href: "/admin/pages", label: "Page text" },
+  { href: "/admin/photos", label: "Photos" },
   { href: "/admin/settings", label: "Settings" },
   { href: "/admin/guide", label: "Formatting guide" },
 ];

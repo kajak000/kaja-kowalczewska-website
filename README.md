@@ -67,8 +67,8 @@ returned URL, so nothing else in the app knows which path was taken.
 
 ## Deploying to Vercel
 
-Hosting is the Vercel Hobby plan, the database is Neon and file storage is
-Vercel Blob, all installed from the Vercel dashboard.
+Hosting is the Vercel Hobby plan in Kaja's own account, the database is Neon
+and file storage is Vercel Blob, all installed from the Vercel dashboard.
 
 All three live in London. `vercel.json` pins the functions to `lhr1` so the
 code runs beside the database rather than in Vercel's Washington default,

@@ -47,3 +47,29 @@ export async function saveArea(
   revalidateSite();
   redirect("/admin/expertise");
 }
+
+/// Swaps an area with its neighbour. The order drives the homepage cards, the
+/// chapter numbers on the Expertise page and the filters.
+export async function moveArea(formData: FormData) {
+  await requireAdmin();
+  const id = str(formData, "id");
+  const direction = str(formData, "direction");
+
+  const all = await prisma.expertiseArea.findMany({ orderBy: { order: "asc" } });
+  const index = all.findIndex((a) => a.id === id);
+  const target = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || target < 0 || target >= all.length) return;
+
+  await prisma.$transaction([
+    prisma.expertiseArea.update({
+      where: { id: all[index].id },
+      data: { order: all[target].order },
+    }),
+    prisma.expertiseArea.update({
+      where: { id: all[target].id },
+      data: { order: all[index].order },
+    }),
+  ]);
+
+  revalidateSite();
+}

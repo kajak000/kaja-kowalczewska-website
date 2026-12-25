@@ -13,7 +13,7 @@ const AREAS = [
   {
     slug: "autonomous-warfare",
     title: "Autonomous Warfare",
-    order: 1,
+    order: 3,
     hook: "How law responds when decisions over life and death are increasingly delegated to machines.",
     cardSummary:
       "I examine the limits of automation in warfare, focusing on responsibility, meaningful human control, and the capacity of international law to regulate emerging military technologies.",
@@ -40,7 +40,7 @@ const AREAS = [
   {
     slug: "civil-society-and-justice-for-victims",
     title: "Civil Society and Justice for Victims",
-    order: 3,
+    order: 1,
     hook: "How civil society contributes to accountability where institutions fall short.",
     cardSummary:
       "I work on the role of civil society organisations in documenting crimes, supporting victims, and strengthening domestic justice mechanisms through law, evidence, and policy engagement.",

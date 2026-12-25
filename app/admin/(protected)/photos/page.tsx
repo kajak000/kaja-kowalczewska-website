@@ -31,7 +31,7 @@ export default async function PhotosPage() {
         <PhotoForm
           page="contact"
           title="Contact"
-          hint="Shown beside the contact details. Until one is uploaded, the page has no photo."
+          hint="Shown to the right of the page title. Until one is uploaded, the page has no photo."
           path={settings?.contactPortraitPath ?? null}
           alt={settings?.contactPortraitAlt ?? null}
         />

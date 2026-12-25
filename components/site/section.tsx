@@ -35,16 +35,32 @@ export function PageHeader({
   eyebrow,
   title,
   intro,
+  photo,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
+  /// Sits right of the title, or above it on a phone.
+  photo?: React.ReactNode;
 }) {
-  return (
-    <header className="border-b border-line pb-10 pt-10 md:pb-14 md:pt-24">
+  const text = (
+    <>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h1 className="display mt-4 max-w-4xl text-4xl md:text-6xl">{title}</h1>
       {intro ? <Paragraphs text={intro} className="mt-6 text-body md:mt-8" /> : null}
+    </>
+  );
+
+  return (
+    <header className="border-b border-line pb-10 pt-10 md:pb-14 md:pt-24">
+      {photo ? (
+        <div className="flex flex-col gap-8 md:flex-row-reverse md:items-center md:justify-between md:gap-14">
+          <div className="w-40 shrink-0 md:w-64 lg:w-72">{photo}</div>
+          <div className="min-w-0">{text}</div>
+        </div>
+      ) : (
+        text
+      )}
     </header>
   );
 }
